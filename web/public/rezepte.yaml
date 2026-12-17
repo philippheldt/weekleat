@@ -111,9 +111,11 @@ rezepte:
       - 100 g Spinat
       - 1 Limette
       - 200 g Saure Sahne
+      - 1 TL Paprikapulver, edelsüß
+      - 0.25 TL Chiliflocken
+      - 0.25 TL Knoblauchpulver
     notiz: |
-      Statt „Hello Piri-Piri“ (4 g): Chiliflocken, Paprikapulver und etwas Knoblauch
-      für die gerösteten Kichererbsen.
+      Paprikapulver, Chiliflocken und Knoblauchpulver (statt „Hello Piri-Piri“) für die gerösteten Kichererbsen.
 
   - titel: Griechische Hähnchen-Zitronen-Suppe mit Orzo
     quelle: HelloFresh
@@ -132,9 +134,11 @@ rezepte:
       - 2 Zitronen
       - 100 g Spinat
       - 200 g Crème fraîche
+      - 2 TL Paprikapulver, edelsüß
+      - 0.5 TL Knoblauchpulver
+      - 1 Prise Chiliflocken
     notiz: |
-      Statt Gewürzmischung „Hello Paprika“ (8 g): edelsüßes Paprikapulver,
-      etwas Knoblauchpulver und eine Prise Chili.
+      Paprikapulver, Knoblauchpulver und Chili ersetzen die Mischung „Hello Paprika“.
 
   - titel: Herzhafte Hackbällchen mit Orangen-Couscous und Paprikasugo
     quelle: Marley Spoon
@@ -150,9 +154,14 @@ rezepte:
       - 1 Dose Stückige Tomaten
       - 20 g Petersilie & Minze
       - 1 Pck. Gemüsebrühe
+      - 0.5 TL Kurkuma
+      - 0.5 TL Koriander, gemahlen
+      - 0.5 TL Kreuzkümmel, gemahlen
+      - 0.5 TL Paprikapulver, edelsüß
+      - 0.25 TL Zimt
+      - 0.25 TL Ingwer, gemahlen
     notiz: |
-      Tajine-Gewürzmischung selbst mischen: Kurkuma, Koriander, Ingwer,
-      Kreuzkümmel, Pfeffer, Zimt, Paprika, Muskat, Nelke, Kardamom.
+      Die Gewürze ersetzen die Tajine-Gewürzmischung.
 
   - titel: Spicy Tofu Buddha Bowl mit Erdnusssoße und Karottensalat
     quelle: HelloFresh
@@ -208,8 +217,11 @@ rezepte:
       - 150 g Naturjoghurt
       - 100 g Gouda
       - 70 g Tomatenmark
+      - 1.5 TL Paprikapulver, edelsüß
+      - 0.5 TL Chiliflocken
+      - 0.5 TL Knoblauchpulver
     notiz: |
-      Statt „Hello Piri-Piri“ (8 g): Chiliflocken, Paprikapulver und etwas Knoblauch.
+      Paprikapulver, Chiliflocken und Knoblauchpulver ersetzen „Hello Piri-Piri“.
 
   - titel: Schnelle Bratnudeln mit Hähnchen und buntem Gemüse
     quelle: Marley Spoon
@@ -266,8 +278,11 @@ rezepte:
       - 300 g Sahne
       - 50 ml Sojasoße
       - 8 g Gemüsebrühe
+      - 2 TL Paprikapulver, edelsüß
+      - 0.5 TL Knoblauchpulver
+      - 0.5 TL Zwiebelpulver
     notiz: |
-      Statt „Hello Paprika“ (8 g): Paprikapulver, Knoblauch, Pfeffer, Zwiebel- und Tomatenpulver.
+      Paprika-, Knoblauch- und Zwiebelpulver ersetzen „Hello Paprika“.
 
   - titel: Hähnchen mit Aprikosen-Curry-Soße, Ofenmöhren und Butter-Wildreis
     quelle: HelloFresh
@@ -286,9 +301,18 @@ rezepte:
       - 40 g getrocknete Aprikosen
       - 100 g Aprikosenchutney
       - 8 g Hühnerbrühe
+      - 1.5 TL Paprikapulver, edelsüß
+      - 0.25 TL Knoblauchpulver
+      - 0.25 TL Zwiebelpulver
+      - 1 TL Koriander, gemahlen
+      - 0.5 TL Kurkuma
+      - 0.5 TL Kreuzkümmel, gemahlen
+      - 0.25 TL Bockshornklee, gemahlen
+      - 1 Prise Muskat
     notiz: |
-      Statt „Hello Paprika“ (4 g, für die Möhren): Paprika, Knoblauch, Pfeffer, Zwiebel, Tomatenpulver.
-      Statt „Hello Curry“ (8 g, für die Soße): Koriander, Kurkuma, Bockshornklee, Kreuzkümmel, Muskat, Paprika.
+      Für die Möhren (statt „Hello Paprika“): 1 TL Paprikapulver, Knoblauch- und Zwiebelpulver.
+      Für die Soße (statt „Hello Curry“): Koriander, Kurkuma, Kreuzkümmel, Bockshornklee,
+      Muskat und das restliche Paprikapulver.
 
   - titel: Cheesy Smashed Potatoes mit steirischem Salat und Kräuterschmand
     saison: [okt, nov, dez, jan, feb, mär]
@@ -309,8 +333,11 @@ rezepte:
       - 34 g süßer Senf
       - 20 g Kürbiskerne
       - 20 ml Kürbiskernöl
+      - 1.5 TL Paprikapulver, edelsüß
+      - 0.5 TL Knoblauchpulver
+      - 0.5 TL Rosmarin, getrocknet
     notiz: |
-      Statt „Hello Patatas“ (8 g): Paprikapulver, Knoblauch, Rosmarin und Pfeffer.
+      Paprika, Knoblauchpulver und Rosmarin ersetzen „Hello Patatas“.
 
   - titel: Mexikanische Maissuppe mit Kräuter-Feta und Tortillachips
     quelle: Marley Spoon
@@ -326,13 +353,18 @@ rezepte:
       - 1 Pck. Paprikapulver, geräuchert
       - 1 Pck. Gemüsebrühe
       - 1 Pck. Tortillas
-      - 1 Pck. mexikanische Gewürzmischung
       - 10 g Koriander
       - 1 Frühlingszwiebel
       - 1 Limette
       - 150 g Feta
+      - 1 TL Kreuzkümmel, gemahlen
+      - 0.5 TL Paprikapulver, edelsüß
+      - 0.5 TL Oregano, getrocknet
+      - 0.25 TL Knoblauchpulver
+      - 1 Prise Cayennepfeffer
     notiz: |
       Nur ⅔ vom Mais (abgetropft) werden gebraucht.
+      Kreuzkümmel, Paprika, Oregano, Knoblauch und Cayenne ersetzen die mexikanische Gewürzmischung.
 
   - titel: Herzhafte Cremesuppe mit Kidneybohnen und Tortillachips
     quelle: HelloFresh
@@ -349,8 +381,11 @@ rezepte:
       - 780 g stückige Tomaten (2 Dosen)
       - 8 g Kokosraspeln
       - 500 ml Kokosmilch
+      - 2 TL Currypulver
+      - 0.25 TL Kurkuma
+      - 0.25 TL Kreuzkümmel, gemahlen
     notiz: |
-      Statt „Hello Kokos Curry“ (8 g): Currypulver, etwas Kurkuma und Kreuzkümmel.
+      Currypulver, Kurkuma und Kreuzkümmel ersetzen „Hello Kokos Curry“.
 
   - titel: Cremige Mini-Knödel-Pfanne mit Spinat und Haselnüssen
     quelle: HelloFresh
@@ -368,9 +403,11 @@ rezepte:
       - 200 g Spinat
       - 20 g Haselnüsse
       - 8 g Gemüsebrühe
+      - 0.5 TL Muskat
+      - 5 g Gemüsebrühe
+      - 0.25 TL Kurkuma
     notiz: |
-      Statt „Hello Muskat“ (10 g): Muskat, Sellerie, Pastinake, Zwiebel, Lauch,
-      Kurkuma, Liebstöckel, Karotten, Petersilie.
+      Muskat, etwas mehr Gemüsebrühe und Kurkuma ersetzen „Hello Muskat“.
 
   - titel: Senegalesischer Erdnusseintopf mit Süßkartoffeln, Linsen und Spinat
     quelle: Marley Spoon
@@ -412,8 +449,11 @@ rezepte:
       - 8 g Gemüsebrühe
       - 200 g Schmand
       - 10 g Petersilie & Majoran
+      - 3 TL Paprikapulver, edelsüß
+      - 0.75 TL Knoblauchpulver
+      - 0.75 TL Zwiebelpulver
     notiz: |
-      Statt „Hello Paprika“ (12 g): Paprikapulver, Knoblauch, Pfeffer, Zwiebel- und Tomatenpulver.
+      Paprika-, Knoblauch- und Zwiebelpulver ersetzen „Hello Paprika“.
 
   - titel: Risotto-Reispfanne mit würzigem Grillkäse, Paprika und Buschbohnen
     quelle: HelloFresh
@@ -432,8 +472,12 @@ rezepte:
       - 10 g Petersilie
       - 100 g Tomatenpesto
       - 12 g Gemüsebrühe
+      - 1 TL Oregano, getrocknet
+      - 0.5 TL Paprikapulver, edelsüß
+      - 0.5 TL Knoblauchpulver
+      - 1 Prise Cayennepfeffer
     notiz: |
-      Statt „Hello Souflaki“ (8 g): Knoblauch, Oregano, Tomaten, Chili (mild), Cayennepfeffer, Paprika.
+      Oregano, Paprika, Knoblauchpulver und Cayenne ersetzen „Hello Souflaki“.
 
   - titel: Yaki-Onigiri – Reisbällchen auf Tofu-Korma-Curry
     quelle: HelloFresh
@@ -449,9 +493,26 @@ rezepte:
       - 2 Paprika, grün
       - 2 Zwiebeln
       - 20 g Petersilie
-      - 100 g Korma-Paste
       - 360 ml Kokosmilch
       - 4 EL Mehl
+      - 2 Zehen Knoblauch
+      - 15 g Ingwer
+      - 20 g Cashewkerne
+      - 1 EL Tomatenmark
+      - 2 EL Pflanzenöl
+      - 2 TL Koriander, gemahlen
+      - 1 TL Kreuzkümmel, gemahlen
+      - 1 TL Garam Masala
+      - 0.5 TL Kurkuma
+      - 0.25 TL Chiliflocken
+    notiz: |
+      Korma-Paste selbst machen (ersetzt 100 g gekaufte, ca. 10 Min.):
+      Cashewkerne 10 Min. in heißem Wasser einweichen. Knoblauch und Ingwer fein hacken.
+      1 EL Öl in einer kleinen Pfanne erhitzen, Koriander, Kreuzkümmel, Garam Masala,
+      Kurkuma und Chili darin 30 Sek. anrösten, bis es duftet (nicht verbrennen lassen).
+      Mit Knoblauch, Ingwer, abgetropften Cashews, Tomatenmark, restlichem Öl,
+      einer Prise Salz und 2–3 EL Wasser fein pürieren (Pürierstab oder Mixer).
+      Im Rezept dann wie die gekaufte Paste verwenden.
 
   - titel: Alpine Käsespätzlepfanne mit Birne und Bacon
     saison: [sep, okt, nov, dez, jan, feb, mär]
@@ -487,8 +548,10 @@ rezepte:
       - 70 g Tomatenmark
       - 1 Zehe Knoblauch
       - 40 g Hartkäse (gerieben)
+      - 1 TL Italienische Kräuter
+      - 0.25 TL Knoblauchpulver
     notiz: |
-      Statt „Hello Buon Appetito“ (4 g): italienische Kräuter (Oregano, Basilikum, Thymian) und etwas Knoblauch.
+      Italienische Kräuter und Knoblauchpulver ersetzen „Hello Buon Appetito“.
 
   - titel: Gebratene Hähnchenbrust auf cremiger Gnocchi-Limetten-Pfanne
     quelle: Marley Spoon
@@ -526,9 +589,11 @@ rezepte:
       - 320 g Brioche-Burger-Buns
       - 4 EL Olivenöl
       - 2 EL Weißweinessig
+      - 1.5 TL Paprikapulver, edelsüß
+      - 0.5 TL Knoblauchpulver
+      - 0.5 TL Zwiebelpulver
     notiz: |
-      Statt „Hello Paprika“ (6 g, für die Kartoffelspalten): Paprikapulver, Knoblauch,
-      Pfeffer, Zwiebel- und Tomatenpulver.
+      Paprika-, Knoblauch- und Zwiebelpulver (statt „Hello Paprika“) für die Kartoffelspalten.
 
   - titel: Hähnchen Karahi nach pakistanischer Art mit Knoblauch-Naan und Minz-Joghurt
     quelle: HelloFresh
@@ -546,8 +611,14 @@ rezepte:
       - 2 rote Zwiebeln
       - 10 g Minze & Petersilie
       - 2 EL Butter
+      - 1.5 TL Koriander, gemahlen
+      - 0.75 TL Kurkuma
+      - 0.75 TL Kreuzkümmel, gemahlen
+      - 0.75 TL Paprikapulver, edelsüß
+      - 0.25 TL Bockshornklee, gemahlen
+      - 1 Prise Muskat
     notiz: |
-      Statt „Hello Curry“ (12 g): Koriander, Kurkuma, Bockshornklee, Kreuzkümmel, Muskat, Paprika.
+      Koriander, Kurkuma, Kreuzkümmel, Paprika, Bockshornklee und Muskat ersetzen „Hello Curry“.
 
   - titel: Gefüllte Paprika mit Djuvec-Reis
     saison: [jul, aug, sep, okt]
@@ -2197,9 +2268,15 @@ rezepte:
       - 16 g Worcestersauce
       - 16 g Rinderbrühe
       - 200 g Saure Sahne
-      - 12 g Gulaschgewürz
       - 2 EL Mehl
       - 2 EL Butter
+      - 2 TL Paprikapulver, edelsüß
+      - 1 TL Paprikapulver, rosenscharf
+      - 0.5 TL Kümmel, gemahlen
+      - 0.5 TL Majoran, getrocknet
+      - 0.25 TL Knoblauchpulver
+    notiz: |
+      Paprika (edelsüß und rosenscharf), Kümmel, Majoran und Knoblauchpulver ersetzen das Gulaschgewürz.
 
   - titel: Vegane Filetstücke in sticky Orange Sauce mit Stir-Fry-Mix und Thai-Basilikum
     quelle: HelloFresh
@@ -2237,8 +2314,14 @@ rezepte:
       - 70 g Tomatenmark
       - 200 g Naturjoghurt
       - 8 g Hühnerbrühe
-      - 12 g Gulaschgewürz
       - 2 TL Balsamicoessig
+      - 2 TL Paprikapulver, edelsüß
+      - 1 TL Paprikapulver, rosenscharf
+      - 0.5 TL Kümmel, gemahlen
+      - 0.5 TL Majoran, getrocknet
+      - 0.25 TL Knoblauchpulver
+    notiz: |
+      Paprika (edelsüß und rosenscharf), Kümmel, Majoran und Knoblauchpulver ersetzen das Gulaschgewürz.
 
   - titel: Conchiglie Mac & Cheese Style mit Krustenschinken und käsigem Panko
     quelle: HelloFresh
@@ -2255,9 +2338,15 @@ rezepte:
       - 150 g Gouda (gerieben)
       - 40 g Hartkäse (ital. Art, gerieben)
       - 25 g Pankomehl
+      - 0.5 TL Muskat
+      - 5 g Gemüsebrühe
+      - 0.25 TL Kurkuma
+      - 1.5 TL Paprikapulver, edelsüß
+      - 0.5 TL Knoblauchpulver
+      - 0.5 TL Rosmarin, getrocknet
     notiz: |
-      Statt „Hello Muskat“ (10 g): Muskatnuss, etwas Knoblauchpulver und weißer Pfeffer.
-      Statt „Hello Patatas“ (8 g): Paprikapulver, Knoblauchpulver, Rosmarin und Thymian.
+      Muskat, Gemüsebrühe und Kurkuma (statt „Hello Muskat“) sowie Paprika, Knoblauchpulver
+      und Rosmarin (statt „Hello Patatas“) kommen zusammen in die Käsesoße.
 
   - titel: "One Pot: Hähnchen auf cremiger Pasta Alfredo mit Brokkoli und Gouda"
     quelle: HelloFresh
@@ -2275,9 +2364,10 @@ rezepte:
       - 12 g Hühnerbrühe
       - 100 g Gouda (gerieben)
       - 1.5 EL Weißweinessig
+      - 1 TL Italienische Kräuter
+      - 0.25 TL Knoblauchpulver
     notiz: |
-      Statt „Hello Buon Appetito“ (4 g): italienische Kräuter (Oregano, Basilikum,
-      Thymian) mit etwas Knoblauchpulver.
+      Italienische Kräuter und Knoblauchpulver ersetzen „Hello Buon Appetito“.
 
   - titel: "Aloo Gobi: Indisches Kartoffel-Curry mit Blumenkohl, Reis und Mango Chutney"
     quelle: HelloFresh
@@ -2290,7 +2380,24 @@ rezepte:
       - 300 g Jasminreis
       - 2 Zwiebeln
       - 4 Tomaten
-      - 100 g Korma-Paste
       - 10 g Koriander
       - 150 g Naturjoghurt
       - 80 g Mango Chutney
+      - 2 Zehen Knoblauch
+      - 15 g Ingwer
+      - 20 g Cashewkerne
+      - 1 EL Tomatenmark
+      - 2 EL Pflanzenöl
+      - 2 TL Koriander, gemahlen
+      - 1 TL Kreuzkümmel, gemahlen
+      - 1 TL Garam Masala
+      - 0.5 TL Kurkuma
+      - 0.25 TL Chiliflocken
+    notiz: |
+      Korma-Paste selbst machen (ersetzt 100 g gekaufte, ca. 10 Min.):
+      Cashewkerne 10 Min. in heißem Wasser einweichen. Knoblauch und Ingwer fein hacken.
+      1 EL Öl in einer kleinen Pfanne erhitzen, Koriander, Kreuzkümmel, Garam Masala,
+      Kurkuma und Chili darin 30 Sek. anrösten, bis es duftet (nicht verbrennen lassen).
+      Mit Knoblauch, Ingwer, abgetropften Cashews, Tomatenmark, restlichem Öl,
+      einer Prise Salz und 2–3 EL Wasser fein pürieren (Pürierstab oder Mixer).
+      Im Rezept dann wie die gekaufte Paste verwenden.
