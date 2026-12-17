@@ -2179,3 +2179,118 @@ rezepte:
     notiz: |
       Im Original mit Hühnerbrühe, hier mit Gemüsebrühe (vegetarisch).
       Ingwer: ein ungefähr 2 cm langes Stück. Chilischote: rot, klein.
+
+  - titel: Klassisches Schweinegulasch mit Petersilienkartoffeln
+    quelle: HelloFresh
+    kategorie: kartoffeln
+    ernaehrung: fleisch
+    bild: steak
+    tags: [High Protein, Kalorien im Blick]
+    zutaten:
+      - 750 g Kartoffeln, vorwiegend festkochend
+      - 500 g Schweinefilet
+      - 2 Paprika
+      - 4 Zwiebeln
+      - 2 Zehen Knoblauch
+      - 10 g Petersilie
+      - 35 g Tomatenmark
+      - 16 g Worcestersauce
+      - 16 g Rinderbrühe
+      - 200 g Saure Sahne
+      - 12 g Gulaschgewürz
+      - 2 EL Mehl
+      - 2 EL Butter
+
+  - titel: Vegane Filetstücke in sticky Orange Sauce mit Stir-Fry-Mix und Thai-Basilikum
+    quelle: HelloFresh
+    kategorie: reis
+    ernaehrung: vegan
+    bild: rice
+    tags: [schnell]
+    zutaten:
+      - 300 g Jasminreis
+      - 320 g vegane Filetstücke Hähnchen-Art
+      - 600 g Stir-Fry-Gemüse
+      - 2 Orangen
+      - 2 Frühlingszwiebeln
+      - 44 g Knoblauch-Ingwer-Zitronengras-Paste
+      - 50 g Sweet-Chili-Soße
+      - 40 g Ketjap Manis
+      - 40 g Cashewkerne, geröstet
+      - 20 g Sesam
+      - 10 g Thai-Basilikum
+
+  - titel: Saftiges Hähnchen-Paprika-Gulasch mit Konfetti-Mais-Reis und Joghurt
+    quelle: HelloFresh
+    kategorie: reis
+    ernaehrung: fleisch
+    bild: paprika
+    tags: [High Protein]
+    zutaten:
+      - 285 g Basmatireis
+      - 500 g Hähnchenbrustfilet
+      - 2 Paprika
+      - 2 Zwiebeln
+      - 285 g Mais (1 Dose)
+      - 1 Bund Schnittlauch
+      - 40 g Kräuterbutter
+      - 70 g Tomatenmark
+      - 200 g Naturjoghurt
+      - 8 g Hühnerbrühe
+      - 12 g Gulaschgewürz
+      - 2 TL Balsamicoessig
+
+  - titel: Conchiglie Mac & Cheese Style mit Krustenschinken und käsigem Panko
+    quelle: HelloFresh
+    kategorie: nudeln
+    ernaehrung: fleisch
+    bild: cheese
+    zutaten:
+      - 540 g Conchiglie
+      - 160 g Krustenschinken
+      - 2 Brokkoli
+      - 2 Zwiebeln
+      - 2 Zehen Knoblauch
+      - 300 g Kochsahne
+      - 150 g Gouda (gerieben)
+      - 40 g Hartkäse (ital. Art, gerieben)
+      - 25 g Pankomehl
+    notiz: |
+      Statt „Hello Muskat“ (10 g): Muskatnuss, etwas Knoblauchpulver und weißer Pfeffer.
+      Statt „Hello Patatas“ (8 g): Paprikapulver, Knoblauchpulver, Rosmarin und Thymian.
+
+  - titel: "One Pot: Hähnchen auf cremiger Pasta Alfredo mit Brokkoli und Gouda"
+    quelle: HelloFresh
+    kategorie: nudeln
+    ernaehrung: fleisch
+    bild: brokkoli
+    tags: [High Protein, schnell]
+    zutaten:
+      - 500 g Penne
+      - 500 g Hähnchengeschnetzeltes
+      - 500 g Brokkoli
+      - 4 Zwiebeln
+      - 2 Zehen Knoblauch
+      - 300 g Kochsahne
+      - 12 g Hühnerbrühe
+      - 100 g Gouda (gerieben)
+      - 1.5 EL Weißweinessig
+    notiz: |
+      Statt „Hello Buon Appetito“ (4 g): italienische Kräuter (Oregano, Basilikum,
+      Thymian) mit etwas Knoblauchpulver.
+
+  - titel: "Aloo Gobi: Indisches Kartoffel-Curry mit Blumenkohl, Reis und Mango Chutney"
+    quelle: HelloFresh
+    kategorie: kartoffeln
+    ernaehrung: vegetarisch
+    bild: potatoe
+    zutaten:
+      - 750 g Kartoffeln, vorwiegend festkochend
+      - 1 Blumenkohl
+      - 300 g Jasminreis
+      - 2 Zwiebeln
+      - 4 Tomaten
+      - 100 g Korma-Paste
+      - 10 g Koriander
+      - 150 g Naturjoghurt
+      - 80 g Mango Chutney
