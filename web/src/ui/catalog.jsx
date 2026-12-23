@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks'
 import { CATEGORIES, CATEGORY_LABELS } from '../lib/catalog.js'
 import { scores } from '../lib/generator.js'
 import { BackLink, Chevron, FoodImage, Icon, NavBar, Sheet } from './common.jsx'
-import { PlanOnDay, RecipeDetail, VoteButtons } from './day.jsx'
+import { PlanBar, RecipeDetail } from './day.jsx'
 
 const EDIT_URL = import.meta.env.VITE_RECIPES_EDIT_URL || ''
 
@@ -91,10 +91,7 @@ export function CatalogView({ app }) {
 
       {recipe && (
         <Sheet onClose={() => setOpen(null)}>
-          <RecipeDetail app={app} recipe={recipe}>
-            <PlanOnDay app={app} recipe={recipe} />
-            <VoteButtons app={app} recipe={recipe} />
-          </RecipeDetail>
+          <RecipeDetail app={app} recipe={recipe} footer={<PlanBar app={app} recipe={recipe} />} />
         </Sheet>
       )}
     </>
