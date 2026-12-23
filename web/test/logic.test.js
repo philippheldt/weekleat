@@ -67,6 +67,18 @@ describe('Katalog', () => {
     const { plan } = generatePlan({ recipes, settings: DEFAULT_SETTINGS, plan: empty, week: '2026-11-09' })
     expect(plan.every((d) => d.recipeId === 'essen')).toBe(true)
   })
+  it('Zubereitung: Schritte mit und ohne Nummern, getrennt von der Notiz', () => {
+    const { recipes } = parseCatalog(
+      'rezepte:\n  - titel: A\n    zutaten: [1 Ei]\n    notiz: Tipp\n    zubereitung: |\n      1. Ofen vorheizen.\n      2. Backen,\n      bis es braun ist.\n' +
+        '  - titel: B\n    zutaten: [1 Ei]\n    zubereitung: |\n      Schneiden.\n      150 ml Wasser dazu.\n' +
+        '  - titel: C\n    zutaten: [1 Ei]\n',
+    )
+    expect(recipes[0].steps).toEqual(['Ofen vorheizen.', 'Backen, bis es braun ist.'])
+    expect(recipes[0].note).toBe('Tipp')
+    expect(recipes[1].steps).toEqual(['Schneiden.', '150 ml Wasser dazu.'])
+    expect(recipes[2].steps).toEqual([])
+  })
+
   it('Saison: drei Stufen werden gelesen', () => {
     const { recipes } = parseCatalog(
       'rezepte:\n  - titel: A\n    saison: [sep, okt]\n    zutaten: [1 Ei]\n' +

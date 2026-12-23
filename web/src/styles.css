@@ -742,6 +742,25 @@ textarea.input {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  line-height: 1.45;
+}
+.steps li::before {
+  content: counter(step);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 .note {
   white-space: pre-wrap;
   line-height: 1.45;

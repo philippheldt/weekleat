@@ -95,7 +95,7 @@ export function SeasonPicker({ recipe }) {
   )
 }
 
-/** Rezeptansicht: Titel, Quelle, Zutaten, Notiz. Die Saison steckt hinter "…" auf dem Bild. */
+/** Rezeptansicht: Titel, Quelle, Zutaten, Zubereitung, Notiz. Die Saison steckt hinter "…" auf dem Bild. */
 export function RecipeDetail({ app, recipe, bannerLeft, bannerRight, footer }) {
   const [more, setMore] = useState(false)
   const factor = app.settings.portions / recipe.portions
@@ -138,6 +138,18 @@ export function RecipeDetail({ app, recipe, bannerLeft, bannerRight, footer }) {
             )
           })}
         </ul>
+        {recipe.steps.length > 0 && (
+          <>
+            <div class="caption" style={{ marginTop: '28px' }}>
+              Zubereitung
+            </div>
+            <ol class="steps">
+              {recipe.steps.map((step, i) => (
+                <li key={i}>{step}</li>
+              ))}
+            </ol>
+          </>
+        )}
         {recipe.note && (
           <>
             <div class="caption" style={{ marginTop: '22px' }}>

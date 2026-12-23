@@ -25,7 +25,10 @@
 #                                       HelloFresh, Marley Spoon, Omas Kochbuch S. 42)
 #    link:        https://...          (optional – Originalrezept; ohne "quelle"
 #                                       wird die Website als Quelle angezeigt)
-#    notiz:       freier Text          (optional – z. B. Zubereitung)
+#    notiz:       freier Text          (optional – z. B. Tipps, Ersatz für Gewürze)
+#    zubereitung: |                    (optional – ein Schritt pro Zeile, z. B.
+#                                         1. Ofen auf 200 °C vorheizen.
+#                                         2. Gemüse klein schneiden.)
 #    bild:        pizza                (optional – Illustration erzwingen)
 #    id:          kurzer-name          (optional – nur nötig, wenn ihr ein Rezept
 #                                       umbenennt und die Votes behalten wollt)
@@ -1845,7 +1848,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Alle Zutaten (bis auf den Parmesan) in einen Topf mit Öl geben und 15-20 min bei mittlerer Hitze (mit Deckel) köcheln lassen. Dabei gelegentlich umrühren.
       2. Zum Schluss den Parmesan unterrühren, bis alles schön cremig ist.
     zutaten:
@@ -1861,8 +1864,10 @@ rezepte:
     kategorie: nudeln
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
-      Alles in eine Pfanne geben und 15-20 Minuten köcheln lassen, bis die Risoni weich sind (zwischendurch immer wieder umrühren). Für Babys unter 12 Monaten die Erbsen zerdrücken.
+    zubereitung: |
+      1. Alles in eine Pfanne geben.
+      2. 15-20 Minuten köcheln lassen, bis die Risoni weich sind. Zwischendurch immer wieder umrühren.
+    notiz: Für Babys unter 12 Monaten die Erbsen zerdrücken.
     zutaten:
       - 200 g Brokkoli
       - 200 g Erbsen (TK)
@@ -1878,7 +1883,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Den Ofen auf 200 °C Ober-/Unterhitze vorheizen.
       2. Den Butternut-Kürbis schälen und mit der Zwiebel klein schneiden.
       3. Anschließend 30-32 min goldbraun backen und mit dem Frischkäse, der Milch und dem Parmesan cremig mixen.
@@ -1896,7 +1901,7 @@ rezepte:
     kategorie: gebackenes
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Öl in einer großen Pfanne erhitzen. Zwiebel und Knoblauch darin glasig dünsten.
       2. Hackfleisch dazugeben und krümelig braun anbraten. Gewürze, Jalapeño, Tomatenmark und Wasser hinzufügen. 8-10 Minuten köcheln lassen.
       3. Eine große Tortilla auslegen, Hackfleisch, Tostada/Chips, Salat, Tomate, Zwiebel, Saure Sahne, Guacamole, Salsa und Käse in die Mitte geben.
@@ -1935,7 +1940,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Hähnchenbrust marinieren und in einer Pfanne von beiden Seiten scharf anbraten, dann langsam durchgaren lassen und herausnehmen.
       2. Zwiebeln und Knoblauch mit etwas Butter 2-3 Minuten in der gleichen Pfanne anrösten, mit Sahne ablöschen.
       3. Kürbispüree und Cheddar einrühren, bis der Käse geschmolzen ist. Mit Gewürzen und Petersilie abschmecken.
@@ -1960,7 +1965,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Ofen auf 180-200 °C Ober-/Unterhitze vorheizen.
       2. Kritharaki ungekocht in eine große Auflaufform geben. Gemüse klein schneiden und darüber verteilen.
       3. Tomaten, passierte Tomaten und Sahne verrühren, würzen und über Nudeln und Gemüse gießen. Alles gut vermengen.
@@ -1982,7 +1987,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Hähnchen, Suppengemüse, Ingwer und Gewürze in einem großen Topf mit Wasser bedecken und mindestens 2 Stunden köcheln lassen.
       2. Brühe abseihen, Fleisch abzupfen und Karotten klein schneiden.
       3. Zitronenabrieb, Zitronensaft, Crème fraîche und gehackten Dill in die Brühe rühren.
@@ -2010,7 +2015,7 @@ rezepte:
     kategorie: kartoffeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Zwiebeln achteln, Kartoffeln würfeln, Blumenkohl röschen und Ingwer fein hacken.
       2. Zwiebeln und Ingwer anbraten, Blumenkohl und Kartoffeln dazugeben. Mit Kreuzkümmelsamen, Kurkuma, Zucker und Kreuzkümmel kurz anrösten.
       3. Gewürfelte Tomaten, gehackte Dosentomaten, Wasser und Salz hinzugeben. 15 Minuten köcheln lassen.
@@ -2040,7 +2045,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Kürbisstücke, Hirtenkäse/Feta, Thymian und Tomaten in eine Auflaufform geben, mit Olivenöl beträufeln, würzen und bei 200 °C Umluft ca. 30 Min. backen.
       2. Fusilli kochen, dabei 150 ml Nudelwasser aufbewahren.
       3. Den Inhalt der Auflaufform zusammen mit dem Nudelwasser pürieren, bis eine cremige Soße entsteht. Mit den Nudeln vermengen.
@@ -2059,7 +2064,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Brokkoli in Röschen schneiden, Möhren stifteln/raspeln, Zwiebeln und Knoblauch fein hacken.
       2. Zwiebeln und Knoblauch in Butter andünsten, Mehl dazugeben und kurz anschwitzen.
       3. Mit Wasser und Milch ablöschen, Gewürze, Brokkoli und Möhren dazugeben und ca. 12 Minuten sanft köcheln lassen.
@@ -2085,7 +2090,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Halloumi würfeln und in einer Pfanne goldbraun anbraten, dann herausnehmen.
       2. Zwiebel und Paprika klein schneiden, in derselben Pfanne anbraten. Nach 2-3 Minuten Gnocchi dazugeben und ca. 5 Minuten mitrösten.
       3. Mit Sahne und passierten Tomaten ablöschen, würzen und einkochen lassen.
@@ -2108,7 +2113,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Zwiebel und Knoblauch fein hacken und in Öl anbraten.
       2. Hähnchenbrust in Streifen schneiden und ca. 6 Minuten mitanbraten.
       3. Erbsen, Wasser, Sahne, Röstzwiebeln, Tomatenmark, Senf, Kräuter und Gewürze hinzufügen und ca. 6 Minuten köcheln lassen.
@@ -2136,7 +2141,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Ofen auf 220 °C Ober-/Unterhitze vorheizen.
       2. Paprika, Tomaten, Zwiebeln und Knoblauch grob schneiden und in eine Auflaufform geben. Tomatenmark, Wasser, Gewürze und Sahne dazugeben.
       3. Alles im Ofen ca. 45 Minuten schmoren lassen.
