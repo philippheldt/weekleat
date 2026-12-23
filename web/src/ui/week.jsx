@@ -375,31 +375,27 @@ export function WeekView({ app }) {
         order.map((day) => {
           const date = dateOfDay(app.week, day)
           const isToday = day === todayIdx
-          // Tage ohne Kochen: nur eine ruhige Zeile, keine Karte
-          const off = !app.settings.days[day] && !app.plan[day].locked
+          // Tage ohne Kochen weglassen – die Leiste oben zeigt sie schon
+          if (!app.settings.days[day] && !app.plan[day].locked) return null
           return (
             <section
               key={day}
               data-day={day}
-              class={`${off ? 'day-off' : ''} ${todayIdx > day ? 'past' : ''} ${dragFrom != null && dragOver === day && day !== dragFrom ? (canDrop(day) ? 'drop-target' : 'drop-blocked') : ''} ${dragFrom === day ? 'drag-source' : ''}`}
+              class={`${todayIdx > day ? 'past' : ''} ${dragFrom != null && dragOver === day && day !== dragFrom ? (canDrop(day) ? 'drop-target' : 'drop-blocked') : ''} ${dragFrom === day ? 'drag-source' : ''}`}
             >
               {isToday ? (
                 <div class="page-head" style={{ paddingBottom: '12px' }}>
                   <h1 class="title">Heute</h1>
                   <div class="caption">
                     {DAYS[day]}, {formatShort(date)}
-                    {off && ' · kein Kochen'}
                   </div>
                 </div>
               ) : (
                 <div class="section-head caption">
                   {DAYS[day]} · {formatShort(date)}
-                  {off && ' · kein Kochen'}
                 </div>
               )}
-              {!off && (
-                <DayCard app={app} day={day} large={isToday} onOpen={() => setOpenDay({ day })} onEdit={() => setOpenDay({ day, pick: true })} drag={drag} />
-              )}
+              <DayCard app={app} day={day} large={isToday} onOpen={() => setOpenDay({ day })} onEdit={() => setOpenDay({ day, pick: true })} drag={drag} />
             </section>
           )
         })
