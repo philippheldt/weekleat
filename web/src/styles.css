@@ -214,13 +214,18 @@ img {
 /* ---- Tage-Auswahl (40x40 wie im Original) ---- */
 .days {
   display: flex;
+  justify-content: space-between;
   gap: 6px;
   padding: 16px 16px 4px;
 }
-/* gleich breit, bündig mit den Karten darunter */
+/* quadratisch, außen bündig mit den Karten darunter */
 .days .day-toggle {
   flex: 1;
   min-width: 0;
+  max-width: 48px;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
 }
 .day-toggle {
   width: 40px;
