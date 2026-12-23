@@ -44,6 +44,11 @@ export async function loadCatalog() {
 }
 
 /** Abgeleiteter App-Zustand aus Speicher + Katalog. */
+/** Gespeicherte Saison → 12 × true/false; die frühere Stufe "seltener" (1) zählt als ja. */
+function seasonMonths(levels) {
+  return levels && levels.some((l) => l === 0) ? levels.map((l) => l !== 0) : null
+}
+
 export function snapshot() {
   const settings = withDefaults(store.get('settings', 'main'))
   const planWeek = store.get('meta', 'plan')?.week || null
@@ -53,7 +58,7 @@ export function snapshot() {
   })
   // Saison aus der App (Monate antippen) überschreibt die aus rezepte.yaml
   const seasons = store.all('season')
-  const seasonById = new Map(seasons.filter((x) => 'levels' in x).map((x) => [x.id, x.levels]))
+  const seasonById = new Map(seasons.filter((x) => 'levels' in x).map((x) => [x.id, seasonMonths(x.levels)]))
   const recipes = seasonById.size
     ? catalog.recipes.map((r) => (seasonById.has(r.id) ? { ...r, season: seasonById.get(r.id) } : r))
     : catalog.recipes

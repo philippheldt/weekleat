@@ -2,7 +2,6 @@
 import { load as loadYaml } from 'js-yaml'
 import { parseIngredient } from './ingredients.js'
 import { chooseImage } from './images.js'
-import { seasonFromIngredients } from './seasonal.js'
 
 export const CATEGORIES = ['nudeln', 'reis', 'kartoffeln', 'gebackenes', 'sonstiges']
 export const CATEGORY_LABELS = {
@@ -41,25 +40,30 @@ export const MONTHS = ['jan', 'feb', 'mär', 'apr', 'mai', 'jun', 'jul', 'aug', 
 export const MONTH_LETTERS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 export const MONTH_NAMES = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 
-/** Saison-Stufen je Monat: 2 = Saison, 1 = seltener (von weiter weg), 0 = gibt es nicht */
-export const SEASON_FULL = 2
-export const SEASON_RARE = 1
-export const SEASON_NONE = 0
+/**
+ * zubereitung → Liste der Schritte. Nummern ("1." / "1)") werden entfernt, die App zählt selbst;
+ * Zeilen ohne Nummer gehören dann zum Schritt davor. Ganz ohne Nummern ist jede Zeile ein Schritt.
+ */
+function parseSteps(raw) {
+  if (raw == null) return []
+  const lines = (Array.isArray(raw) ? raw : String(raw).split('\n')).map((l) => String(l).trim()).filter(Boolean)
+  const NUM = /^\d+[.)]\s+/
+  const numbered = !Array.isArray(raw) && lines.some((l) => NUM.test(l))
+  const steps = []
+  for (const l of lines) {
+    if (numbered && !NUM.test(l) && steps.length) steps[steps.length - 1] += ' ' + l
+    else steps.push(l.replace(NUM, ''))
+  }
+  return steps
+}
 
 /**
- * saison: Monate mit voller Saison
- * selten: Monate, in denen es das Rezept nur seltener gibt (optional)
- * ausserhalb: was für die übrigen Monate gilt – "selten" (Standard) oder "nie"
+ * saison: nur in diesen Monaten einplanen → 12 × true/false (Januar zuerst).
  * Ohne "saison" ist das Rezept ganzjährig (null).
  */
 function parseSeason(raw) {
-  const full = parseMonths(raw.saison)
-  if (!full.length) return null
-  const rare = parseMonths(raw.selten)
-  const rest = String(raw.ausserhalb ?? raw['außerhalb'] ?? 'selten').toLowerCase().trim() === 'nie' ? SEASON_NONE : SEASON_RARE
-  return Array.from({ length: 12 }, (_, i) =>
-    full.includes(i + 1) ? SEASON_FULL : rare.includes(i + 1) ? SEASON_RARE : rest,
-  )
+  const months = parseMonths(raw.saison)
+  return months.length ? Array.from({ length: 12 }, (_, i) => months.includes(i + 1)) : null
 }
 
 /** "saison: [okt, nov]" oder "[10, 11]" → [10, 11]; leer = ganzjährig */
@@ -191,11 +195,11 @@ export function parseCatalog(text) {
       ingredients,
       link: raw.link ? String(raw.link).trim() : '',
       source: sourceName(raw.quelle ?? raw.source, raw.link),
-      note: String(raw.notiz ?? raw.zubereitung ?? '').trim(),
+      note: String(raw.notiz ?? '').trim(),
+      steps: parseSteps(raw.zubereitung),
       image: chooseImage(title, raw.bild),
       days: toList(raw.nur_an ?? raw.tage).map((d) => d.toLowerCase().slice(0, 2)),
-      // Saison aus der Datei; sonst aus saisonalen Zutaten abgeleitet (außerhalb nur seltener)
-      season: parseSeason(raw) ?? seasonFromIngredients(ingredients),
+      season: parseSeason(raw),
       plannable: !['nein', 'no', 'false', '0'].includes(String(raw.planen ?? '').toLowerCase().trim()) && raw.planen !== false,
     })
   })

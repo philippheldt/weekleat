@@ -12,7 +12,7 @@ Wochenplaner für iOS **und** Android: Aus euren Lieblingsrezepten (`public/reze
   - **Abwechslung**: Rezepte der letzten N Wochen werden übersprungen
   - gleiche Kategorien an aufeinanderfolgenden Tagen werden vermieden
   - `nur_an: [fr, sa, so]` im Rezept beschränkt es auf bestimmte Tage
-  - **Saison** in drei Stufen: `saison: [sep, okt, nov]` = volle Saison, übrige Monate nur etwa ¼ so oft (von weiter weg); mit `ausserhalb: nie` gar nicht (z. B. Spargel), mit `selten: [aug]` einzelne Monate dazwischen. In der Rezeptansicht über „…“ per Monat umschaltbar (gilt für beide Handys). Ohne `saison` wird sie aus saisonalen Zutaten abgeleitet (Paprika, Zucchini, Gurke, grüne Bohnen, Blumenkohl, Kürbis, Spargel, Pfifferlinge, Pfirsiche): außerhalb nur seltener (Kalender in `web/src/lib/seasonal.js`)
+  - **Saison**: `saison: [sep, okt, nov]` plant ein Rezept nur in diesen Monaten ein (z. B. kein Kürbis im Hochsommer, kein Spargel im Winter). In der Rezeptansicht über „…“ per Monat an- und ausschaltbar (gilt für beide Handys). Ohne `saison` kommt es ganzjährig.
   - `planen: nein` plant ein Rezept nie automatisch ein (z. B. Beilagen, Soßen) – von Hand wählbar bleibt es
 - **Gepinnte Tage** sind gesperrt: kein Neu-Würfeln, kein anderes Rezept, kein Tauschen oder Verschieben (weder von noch auf den Tag) – erst den Pin lösen.
 - **Tage tauschen**: Karte lange drücken, bis sie sich anhebt, auf einen anderen Tag ziehen und loslassen – die Rezepte tauschen die Tage (Festhalten wandert mit).
@@ -61,6 +61,8 @@ Alle Rezepte stehen in [`public/rezepte.yaml`](public/rezepte.yaml); das Format 
 Fehler in der Datei (z. B. fehlender Titel, unbekannte Kategorie) werden in der Rezeptsammlung oben als Hinweis angezeigt.
 
 **Quelle**: Mit `quelle: HelloFresh` (oder `Marley Spoon`, `Omas Kochbuch S. 42` …) und/oder `link: https://…` steht in der App bei jedem Rezept, wo ihr es beim Kochen findet. Ein Link öffnet direkt das Originalrezept; ohne `quelle` wird die Website als Quelle angezeigt.
+
+**Zubereitung**: Mit `zubereitung: |` und einem Schritt pro Zeile zeigt die Rezeptansicht eine nummerierte Anleitung unter den Zutaten. Tipps und Ersatz-Hinweise gehören in `notiz`.
 
 > Tipp: Wenn ihr ein Rezept umbenennt, bekommt es eine neue `id` und verliert seine Bewertungen. Mit `id: alter-name` bleibt alles erhalten.
 

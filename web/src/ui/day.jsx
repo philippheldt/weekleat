@@ -45,57 +45,34 @@ function Meta({ recipe }) {
   )
 }
 
-const SEASON_LABEL = { 2: 'Saison', 1: 'seltener', 0: 'nicht' }
-
-/**
- * Saison wie die Wochentage, aber mit drei Stufen. Antippen schaltet durch:
- * Saison (voll) → seltener (von weiter weg) → nicht (gibt es nicht) → Saison
- */
+/** Saison wie die Wochentage: in ausgeschalteten Monaten wird das Rezept nicht eingeplant. */
 export function SeasonPicker({ recipe }) {
-  const levels = recipe.season || Array(12).fill(2)
-  const all = !recipe.season
-  const now = new Date().getMonth() + 1
-  const cycle = (i) => {
-    const next = [...levels]
-    next[i] = levels[i] === 2 ? 1 : levels[i] === 1 ? 0 : 2
-    setSeason(recipe.id, next)
-  }
-  const nowLevel = levels[now - 1]
+  const months = recipe.season || Array(12).fill(true)
+  const now = new Date().getMonth()
   return (
     <>
       <div class="caption" style={{ display: 'flex', justifyContent: 'space-between' }}>
         <span>Saison</span>
-        <span>
-          {all ? 'ganzjährig' : nowLevel === 2 ? 'gerade Saison' : nowLevel === 1 ? 'gerade seltener' : 'gerade nicht'}
-        </span>
+        <span>{!recipe.season ? 'ganzjährig' : months[now] ? 'gerade Saison' : 'gerade nicht'}</span>
       </div>
-      <div class="month-pick" role="group" aria-label="Saison">
+      <div class="month-pick" role="group" aria-label="In welchen Monaten einplanen?">
         {MONTH_LETTERS.map((l, i) => (
           <button
             key={i}
-            class={`day-toggle season-${levels[i]} ${i + 1 === now ? 'today' : ''}`}
-            aria-label={`${MONTH_NAMES[i]}: ${SEASON_LABEL[levels[i]]}`}
-            onClick={() => cycle(i)}
+            class={`day-toggle ${months[i] ? 'on' : ''} ${i === now ? 'today' : ''}`}
+            aria-pressed={months[i]}
+            aria-label={MONTH_NAMES[i]}
+            onClick={() => setSeason(recipe.id, months.map((on, m) => (m === i ? !on : on)))}
           >
             {l}
           </button>
         ))}
       </div>
-      <div class="season-legend muted small">
-        <span><i class="dot season-2" /> Saison</span>
-        <span><i class="dot season-1" /> seltener</span>
-        <span><i class="dot season-0" /> nicht</span>
-        {!all && (
-          <button class="link-inline" onClick={() => setSeason(recipe.id, null)}>
-            Ganzjährig
-          </button>
-        )}
-      </div>
     </>
   )
 }
 
-/** Rezeptansicht: Titel, Quelle, Zutaten, Notiz. Die Saison steckt hinter "…" auf dem Bild. */
+/** Rezeptansicht: Titel, Quelle, Zutaten, Zubereitung, Notiz. Die Saison steckt hinter "…" auf dem Bild. */
 export function RecipeDetail({ app, recipe, bannerLeft, bannerRight, footer }) {
   const [more, setMore] = useState(false)
   const factor = app.settings.portions / recipe.portions
@@ -138,6 +115,18 @@ export function RecipeDetail({ app, recipe, bannerLeft, bannerRight, footer }) {
             )
           })}
         </ul>
+        {recipe.steps.length > 0 && (
+          <>
+            <div class="caption" style={{ marginTop: '28px' }}>
+              Zubereitung
+            </div>
+            <ol class="steps">
+              {recipe.steps.map((step, i) => (
+                <li key={i}>{step}</li>
+              ))}
+            </ol>
+          </>
+        )}
         {recipe.note && (
           <>
             <div class="caption" style={{ marginTop: '22px' }}>

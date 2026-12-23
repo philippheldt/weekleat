@@ -13,19 +13,19 @@
 #                 (optional – wird sonst aus den Zutaten erraten)
 #    tags:        [schnell, ...]       (optional, nur zur Anzeige)
 #    nur_an:      [fr, sa, so]         (optional – nur an diesen Tagen einplanen)
-#    saison:      [sep, okt, nov]      (optional – Monate mit voller Saison; in den
-#                                       übrigen Monaten wird es seltener eingeplant)
-#    selten:      [aug, dez]           (optional – Monate, in denen es seltener kommt)
-#    ausserhalb:  nie                  (optional – übrige Monate gar nicht einplanen,
-#                                       für Zutaten, die es dann nicht gibt)
-#                                       In der App per Monat änderbar (3 Stufen).
+#    saison:      [sep, okt, nov]      (optional – nur in diesen Monaten einplanen, für
+#                                       Sachen, die es sonst nicht gibt: Kürbis, Spargel …
+#                                       In der App über "…" im Rezept änderbar.)
 #    planen:      nein                 (optional – nie automatisch einplanen, z. B.
 #                                       Beilagen und Soßen; von Hand wählbar)
 #    quelle:      HelloFresh           (optional – wo das Rezept steht, z. B.
 #                                       HelloFresh, Marley Spoon, Omas Kochbuch S. 42)
 #    link:        https://...          (optional – Originalrezept; ohne "quelle"
 #                                       wird die Website als Quelle angezeigt)
-#    notiz:       freier Text          (optional – z. B. Zubereitung)
+#    notiz:       freier Text          (optional – z. B. Tipps, Ersatz für Gewürze)
+#    zubereitung: |                    (optional – ein Schritt pro Zeile, z. B.
+#                                         1. Ofen auf 200 °C vorheizen.
+#                                         2. Gemüse klein schneiden.)
 #    bild:        pizza                (optional – Illustration erzwingen)
 #    id:          kurzer-name          (optional – nur nötig, wenn ihr ein Rezept
 #                                       umbenennt und die Votes behalten wollt)
@@ -41,7 +41,6 @@
 rezepte:
   - titel: Gnocchi mit Ofenkürbis und Kräuter-Frischecreme
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: nudeln
     ernaehrung: vegetarisch
@@ -292,7 +291,6 @@ rezepte:
 
   - titel: Cheesy Smashed Potatoes mit steirischem Salat und Kräuterschmand
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: kartoffeln
     ernaehrung: vegetarisch
@@ -394,7 +392,6 @@ rezepte:
 
   - titel: Vegetarisches Kürbisgulasch mit Pastinakenpüree
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: kartoffeln
     ernaehrung: vegetarisch
@@ -455,7 +452,6 @@ rezepte:
 
   - titel: Alpine Käsespätzlepfanne mit Birne und Bacon
     saison: [sep, okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: nudeln
     ernaehrung: fleisch
@@ -545,13 +541,185 @@ rezepte:
       - 500 g Hähncheninnenbrustfilet
       - 2 rote Zwiebeln
       - 10 g Minze & Petersilie
-      - 2 EL Butter
+      - 4 EL Butter
+    zubereitung: |
+      1. Ofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen. 2 EL Butter in einer kleinen Schüssel weich werden lassen.
+      2. Zwiebeln grob würfeln, Petersilie und Minze getrennt grob hacken, Knoblauch fein hacken, Hähnchen in 2 cm große Stücke schneiden.
+      3. 2 EL Butter in einer großen Pfanne erhitzen, Hähnchen, Zwiebeln und Madras-Currypulver 3-4 Minuten rundum braten. Ingwerpaste und Gewürze 30 Sekunden mitbraten.
+      4. Stückige Tomaten, 1 TL Zucker und 100 ml Wasser dazugeben und 4-5 Minuten köcheln, bis das Fleisch innen nicht mehr rosa ist.
+      5. Hitze reduzieren, die Hälfte vom Joghurt unterrühren, salzen, pfeffern und warm halten.
+      6. Weiche Butter mit Knoblauch, Petersilie und einer Prise Salz mischen. Restlichen Joghurt mit Minze und einer Prise Salz verrühren.
+      7. Naan mit der Knoblauchbutter bestreichen, 2-3 Minuten im Ofen aufbacken und in Stücke schneiden. Mit Curry und Minz-Joghurt servieren.
     notiz: |
       Statt „Hello Curry“ (12 g): Koriander, Kurkuma, Bockshornklee, Kreuzkümmel, Muskat, Paprika.
 
+  - titel: Klassisches Schweinegulasch mit Petersilienkartoffeln
+    quelle: HelloFresh
+    kategorie: kartoffeln
+    ernaehrung: fleisch
+    bild: steak
+    tags: [High Protein]
+    zutaten:
+      - 500 g Schweinefilet
+      - 750 g Kartoffeln, vorwiegend festkochend
+      - 2 Paprika
+      - 4 Zwiebeln
+      - 4 Zehen Knoblauch
+      - 10 g Petersilie
+      - 35 g Tomatenmark
+      - 16 g Worcestersauce
+      - 16 g Rinderbrühe
+      - 200 g Saure Sahne
+      - 12 g Gulaschgewürz
+      - 2 EL Mehl
+      - 2 EL Butter
+    zubereitung: |
+      1. Kartoffeln schälen und in kräftig gesalzenem Wasser mit Deckel 15-20 Minuten gar kochen.
+      2. Zwiebeln grob würfeln, Paprika in 2 cm große Würfel schneiden, Knoblauch und Petersilie fein hacken. Fleisch 2 cm groß würfeln und mit Salz, Pfeffer und Mehl mischen.
+      3. 2 EL Öl in einem zweiten großen Topf erhitzen, Fleisch 2-3 Minuten rundum goldbraun anbraten und herausnehmen.
+      4. Tomatenmark, Zwiebeln, Knoblauch, Paprika, Brühpulver, Gulaschgewürz und 2 TL Zucker im Topf 3-4 Minuten anbraten. Mit Worcestersauce und 800 ml Wasser ablöschen und mit Deckel ca. 15 Minuten köcheln lassen.
+      5. Fleisch für die letzten 5 Minuten dazugeben und mit Deckel garen, bis es innen nur noch leicht rosa ist. Mit Salz, Pfeffer und Zucker abschmecken.
+      6. Kartoffeln abgießen und mit Butter, der Hälfte der Petersilie, Salz und Pfeffer schwenken.
+      7. Mit saurer Sahne und der restlichen Petersilie servieren.
+    notiz: |
+      Statt Gulaschgewürz (12 g): Paprikapulver, Kümmel, Majoran und etwas Knoblauch.
+
+  - titel: Vegane Filetstücke in Sticky-Orange-Sauce mit Stir-Fry-Gemüse
+    quelle: HelloFresh
+    kategorie: reis
+    ernaehrung: vegan
+    bild: rice
+    tags: [schnell]
+    zutaten:
+      - 320 g vegane Filetstücke (Hähnchen-Art)
+      - 600 g Stir-Fry-Gemüse
+      - 300 g Jasminreis
+      - 2 Orangen
+      - 2 Frühlingszwiebeln
+      - 44 g Knoblauch-Ingwer-Zitronengras-Paste
+      - 50 g Sweet-Chili-Soße
+      - 40 g Ketjap Manis
+      - 40 g Cashewkerne, geröstet
+      - 20 g Sesam
+      - 10 g Thai-Basilikum
+    zubereitung: |
+      1. 700 ml Wasser mit 0,5 TL Salz aufkochen. Reis und Knoblauch-Ingwer-Zitronengras-Paste dazugeben und mit Deckel bei niedriger Hitze 12 Minuten köcheln, bis das Wasser aufgesogen ist.
+      2. Frühlingszwiebeln in feine Ringe schneiden, weißen und grünen Teil trennen.
+      3. Orangen auspressen. Saft mit Ketjap Manis und Sweet-Chili-Soße verrühren, salzen und pfeffern.
+      4. 2 EL Öl in einer großen Pfanne erhitzen. Weiße Frühlingszwiebel, Gemüse und Filetstücke 4-6 Minuten goldbraun anbraten, dann mit der Orangensoße ablöschen.
+      5. Thai-Basilikum in feine Streifen schneiden. Alles auf dem Reis anrichten und mit Basilikum, grüner Frühlingszwiebel, Cashewkernen und Sesam bestreuen.
+
+  - titel: Hähnchen-Paprika-Gulasch mit Konfetti-Mais-Reis und Joghurt
+    quelle: HelloFresh
+    kategorie: reis
+    ernaehrung: fleisch
+    bild: paprika
+    tags: [High Protein]
+    zutaten:
+      - 500 g Hähnchenbrustfilet
+      - 300 g Basmatireis
+      - 2 Paprika
+      - 285 g Mais
+      - 2 Zwiebeln
+      - 1 Bund Schnittlauch
+      - 40 g Kräuterbutter
+      - 70 g Tomatenmark
+      - 200 g Naturjoghurt
+      - 8 g Hühnerbrühe
+      - 12 g Gulaschgewürz
+      - 2 TL Balsamicoessig
+    zubereitung: |
+      1. 600 ml Wasser mit 0,5 TL Salz aufkochen, Reis dazugeben und mit Deckel bei niedriger Hitze 10 Minuten köcheln. Vom Herd nehmen und mit Deckel 10 Minuten ziehen lassen.
+      2. Zwiebeln in 1 cm breite Spalten, Paprika in 3 cm große Würfel und Hähnchen in feine Streifen schneiden.
+      3. 2 EL Öl in einer großen Pfanne erhitzen, Zwiebeln, Paprika und Hähnchen 4-5 Minuten anbraten. Tomatenmark, Gulaschgewürz und Brühpulver 1 Minute mitbraten.
+      4. Mit Balsamicoessig und 200 ml Wasser ablöschen, aufkochen und mit Deckel bei kleiner Hitze 10 Minuten köcheln lassen. Mit Salz, Pfeffer und einer Prise Zucker abschmecken.
+      5. Schnittlauch in feine Ringe schneiden, Mais abgießen.
+      6. Reis auflockern, Kräuterbutter und Mais unterrühren, salzen und pfeffern.
+      7. Gulasch mit dem Reis anrichten, Joghurt und Schnittlauch darauf geben.
+    notiz: |
+      Statt Gulaschgewürz (12 g): Paprikapulver, Kümmel, Majoran und etwas Knoblauch.
+
+  - titel: Conchiglie Mac & Cheese mit Krustenschinken und käsigem Panko
+    quelle: HelloFresh
+    kategorie: nudeln
+    ernaehrung: fleisch
+    bild: pasta
+    zutaten:
+      - 540 g Conchiglie
+      - 160 g Krustenschinken
+      - 1000 g Brokkoli
+      - 2 Zwiebeln
+      - 2 Zehen Knoblauch
+      - 300 g Kochsahne (leicht)
+      - 150 g Gouda (gerieben)
+      - 40 g Hartkäse (ital. Art, gerieben)
+      - 25 g Pankomehl
+      - 2 EL Butter
+    zubereitung: |
+      1. Schinken in 1 cm breite Streifen schneiden, Zwiebeln grob würfeln, Knoblauch fein hacken, Brokkoli in mundgerechte Stücke teilen.
+      2. 2 EL Olivenöl in einer großen Pfanne erhitzen und das Pankomehl 2-3 Minuten goldbraun rösten. Herausnehmen und mit der Hälfte vom Hartkäse mischen.
+      3. Conchiglie in Salzwasser 8-10 Minuten bissfest kochen. Beim Abgießen 200 ml Kochwasser auffangen.
+      4. Währenddessen 2 EL Öl in der Pfanne erhitzen und den Brokkoli 3-5 Minuten anbraten. 200 ml Wasser dazugeben und 3-5 Minuten köcheln, bis er gar und das Wasser verdampft ist. Salzen und pfeffern.
+      5. Butter in einem zweiten großen Topf erhitzen, Zwiebeln, Knoblauch und Schinken 2-3 Minuten farblos anschwitzen. Mit Sahne und Kochwasser ablöschen und aufkochen.
+      6. Topf vom Herd nehmen, Gewürze, Gouda und restlichen Hartkäse einrühren, bis der Käse geschmolzen ist.
+      7. Nudeln unter die Soße mischen und abschmecken. Mit Brokkoli und Panko-Topping servieren.
+    notiz: |
+      Statt „Hello Muskat“ (10 g): Muskat, Sellerie, Zwiebel, Lauch, Kurkuma, Liebstöckel.
+      Statt „Hello Patatas“ (8 g): Paprikapulver, Knoblauch, Rosmarin und Pfeffer.
+
+  - titel: Hähnchen auf cremiger Pasta Alfredo mit Brokkoli und Gouda
+    quelle: HelloFresh
+    kategorie: nudeln
+    ernaehrung: fleisch
+    bild: chicken
+    tags: [One-Pot]
+    zutaten:
+      - 500 g Hähnchengeschnetzeltes
+      - 500 g Penne
+      - 500 g Brokkoli
+      - 4 Zwiebeln
+      - 2 Zehen Knoblauch
+      - 300 g Kochsahne (leicht)
+      - 100 g Gouda (gerieben)
+      - 12 g Hühnerbrühe
+      - 4 TL Weißweinessig
+      - 2 EL Butter
+    zubereitung: |
+      1. Brokkoli in kleine Röschen teilen, Zwiebeln fein würfeln, Knoblauch fein hacken.
+      2. 2 EL Olivenöl in einem großen Topf erhitzen und das Hähnchen 3-4 Minuten braten, bis es innen nicht mehr rosa ist. Herausnehmen.
+      3. Butter im selben Topf erhitzen, Zwiebeln und Knoblauch 2-3 Minuten anschwitzen. Essig, Gewürze, Sahne, Brühpulver und 1,2 l Wasser dazugeben, verrühren und aufkochen.
+      4. Penne und Brokkoli dazugeben und mit Deckel bei niedriger Hitze 14 Minuten köcheln lassen.
+      5. Hähnchen dazugeben und ohne Deckel noch 2 Minuten köcheln. Ist die Soße zu wässrig, kurz die Hitze erhöhen.
+      6. Vom Herd nehmen, die Hälfte vom Gouda unterrühren, salzen und pfeffern. Mit dem restlichen Käse servieren.
+    notiz: |
+      Statt „Hello Buon Appetito“ (4 g): italienische Kräuter (Oregano, Basilikum, Thymian) und etwas Knoblauch.
+
+  - titel: Aloo Gobi – Indisches Kartoffel-Curry mit Blumenkohl, Reis und Mango-Chutney
+    quelle: HelloFresh
+    kategorie: reis
+    ernaehrung: vegetarisch
+    bild: chilli
+    zutaten:
+      - 750 g Kartoffeln, vorwiegend festkochend
+      - 1 Blumenkohl
+      - 300 g Jasminreis
+      - 4 Tomaten
+      - 2 Zwiebeln
+      - 100 g Korma-Paste
+      - 150 g Naturjoghurt
+      - 80 g Mango-Chutney
+      - 10 g Koriander
+    zubereitung: |
+      1. Ofen auf 220 °C Ober-/Unterhitze (200 °C Umluft) vorheizen.
+      2. Kartoffeln schälen und 2 cm groß würfeln, Blumenkohl in kleine Röschen teilen. Mit 2 EL Öl, Salz und Pfeffer auf zwei Blechen mit Backpapier mischen und 20-25 Minuten rösten.
+      3. 600 ml Wasser mit 0,5 TL Salz aufkochen, Reis dazugeben und mit Deckel bei niedriger Hitze 10 Minuten köcheln. Vom Herd nehmen und mit Deckel 10 Minuten ziehen lassen.
+      4. Zwiebeln in feine Streifen schneiden, Tomaten würfeln, Koriander fein hacken.
+      5. 2 EL Öl in einem großen Topf erhitzen und die Zwiebeln 3-4 Minuten bei mittlerer Hitze anschwitzen. Tomaten und Korma-Paste 1-2 Minuten mitbraten, mit 400 ml Wasser ablöschen und 3-4 Minuten leicht einköcheln lassen.
+      6. Geröstetes Gemüse unter die Soße mischen, salzen und pfeffern.
+      7. Mit Reis, Mango-Chutney, Koriander und Joghurt servieren.
+
   - titel: Gefüllte Paprika mit Djuvec-Reis
     saison: [jul, aug, sep, okt]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/paprika-mit-djuvec-reis-gefullte-3
     portionen: 4
@@ -734,7 +902,6 @@ rezepte:
 
   - titel: Wikinger-Auflauf
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/wikinger-auflauf-2
     portionen: 6
@@ -786,7 +953,6 @@ rezepte:
 
   - titel: Blumenkohlsteaks mit Asia-Marinade
     saison: [jun, jul, aug, sep, okt, nov]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/blumenkohl-steaks-mit-asia-marinade
     portionen: 4
@@ -822,7 +988,6 @@ rezepte:
 
   - titel: Blumenkohlgratin
     saison: [jun, jul, aug, sep, okt, nov]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/blumenkohlgratin
     portionen: 4
@@ -945,7 +1110,6 @@ rezepte:
 
   - titel: Möhren untereinander
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/mohren-untereinander
     portionen: 4
@@ -1222,7 +1386,6 @@ rezepte:
 
   - titel: Kürbislasagne
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/kurbislasagne-1
     portionen: 4
@@ -1275,7 +1438,6 @@ rezepte:
 
   - titel: Rindergulasch klassisch
     saison: [okt, nov, dez, jan, feb, mär, apr]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/rindergulasch-klassisch
     portionen: 4
@@ -1306,7 +1468,6 @@ rezepte:
 
   - titel: Fruchtiges Puten-Curry
     saison: [jun, jul, aug, sep]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/fruchtiges-puten-curry
     portionen: 6
@@ -1367,7 +1528,6 @@ rezepte:
 
   - titel: Marinierter Schafskäse mit Gemüse
     saison: [jun, jul, aug, sep, okt]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/marinierter-schafskaese-mit-gemuese
     portionen: 4
@@ -1458,7 +1618,6 @@ rezepte:
 
   - titel: Rahm-Kalbsrouladen mit Rösti
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/rahm-kalbsrouladen-mit-roesti
     portionen: 4
@@ -1507,7 +1666,6 @@ rezepte:
 
   - titel: Gedämpfter Spargel mit Sauce Hollandaise
     saison: [apr, mai, jun]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/spargel-gedaempfter
     portionen: 4
@@ -1528,7 +1686,6 @@ rezepte:
 
   - titel: Semmelknödel mit Pfifferling-Rahm-Sauce
     saison: [jul, aug, sep, okt]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/semmelknoedel-mit-pfifferling-rahm-sauce
     portionen: 4
@@ -1575,7 +1732,6 @@ rezepte:
 
   - titel: Ofen-Medaillons mit Speck in Winterrahm
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/ofen-medaillons-mit-speck-in-winterrahm
     portionen: 4
@@ -1605,7 +1761,6 @@ rezepte:
 
   - titel: Frühlingsauflauf mit Bacon-Hähnchen und Honig-Senf-Soße
     saison: [mär, apr, mai, jun]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/fruhlingsauflauf-mit-bacon-hahnchen-und-honig-senf-sosse
     portionen: 4
@@ -1762,7 +1917,6 @@ rezepte:
 
   - titel: Zucchini & Frischkäse Pasta
     saison: [jun, jul, aug, sep]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
@@ -1845,7 +1999,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Alle Zutaten (bis auf den Parmesan) in einen Topf mit Öl geben und 15-20 min bei mittlerer Hitze (mit Deckel) köcheln lassen. Dabei gelegentlich umrühren.
       2. Zum Schluss den Parmesan unterrühren, bis alles schön cremig ist.
     zutaten:
@@ -1861,8 +2015,10 @@ rezepte:
     kategorie: nudeln
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
-      Alles in eine Pfanne geben und 15-20 Minuten köcheln lassen, bis die Risoni weich sind (zwischendurch immer wieder umrühren). Für Babys unter 12 Monaten die Erbsen zerdrücken.
+    zubereitung: |
+      1. Alles in eine Pfanne geben.
+      2. 15-20 Minuten köcheln lassen, bis die Risoni weich sind. Zwischendurch immer wieder umrühren.
+    notiz: Für Babys unter 12 Monaten die Erbsen zerdrücken.
     zutaten:
       - 200 g Brokkoli
       - 200 g Erbsen (TK)
@@ -1873,12 +2029,11 @@ rezepte:
 
   - titel: Kürbis Pasta
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Den Ofen auf 200 °C Ober-/Unterhitze vorheizen.
       2. Den Butternut-Kürbis schälen und mit der Zwiebel klein schneiden.
       3. Anschließend 30-32 min goldbraun backen und mit dem Frischkäse, der Milch und dem Parmesan cremig mixen.
@@ -1896,7 +2051,7 @@ rezepte:
     kategorie: gebackenes
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Öl in einer großen Pfanne erhitzen. Zwiebel und Knoblauch darin glasig dünsten.
       2. Hackfleisch dazugeben und krümelig braun anbraten. Gewürze, Jalapeño, Tomatenmark und Wasser hinzufügen. 8-10 Minuten köcheln lassen.
       3. Eine große Tortilla auslegen, Hackfleisch, Tostada/Chips, Salat, Tomate, Zwiebel, Saure Sahne, Guacamole, Salsa und Käse in die Mitte geben.
@@ -1930,12 +2085,11 @@ rezepte:
 
   - titel: Kürbis Mac n Cheese
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     portionen: 3
     kategorie: nudeln
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Hähnchenbrust marinieren und in einer Pfanne von beiden Seiten scharf anbraten, dann langsam durchgaren lassen und herausnehmen.
       2. Zwiebeln und Knoblauch mit etwas Butter 2-3 Minuten in der gleichen Pfanne anrösten, mit Sahne ablöschen.
       3. Kürbispüree und Cheddar einrühren, bis der Käse geschmolzen ist. Mit Gewürzen und Petersilie abschmecken.
@@ -1960,7 +2114,7 @@ rezepte:
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Ofen auf 180-200 °C Ober-/Unterhitze vorheizen.
       2. Kritharaki ungekocht in eine große Auflaufform geben. Gemüse klein schneiden und darüber verteilen.
       3. Tomaten, passierte Tomaten und Sahne verrühren, würzen und über Nudeln und Gemüse gießen. Alles gut vermengen.
@@ -1982,7 +2136,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Hähnchen, Suppengemüse, Ingwer und Gewürze in einem großen Topf mit Wasser bedecken und mindestens 2 Stunden köcheln lassen.
       2. Brühe abseihen, Fleisch abzupfen und Karotten klein schneiden.
       3. Zitronenabrieb, Zitronensaft, Crème fraîche und gehackten Dill in die Brühe rühren.
@@ -2005,12 +2159,11 @@ rezepte:
 
   - titel: Kartoffel-Blumenkohl-Onepot
     saison: [jun, jul, aug, sep, okt, nov]
-    ausserhalb: nie
     portionen: 4
     kategorie: kartoffeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Zwiebeln achteln, Kartoffeln würfeln, Blumenkohl röschen und Ingwer fein hacken.
       2. Zwiebeln und Ingwer anbraten, Blumenkohl und Kartoffeln dazugeben. Mit Kreuzkümmelsamen, Kurkuma, Zucker und Kreuzkümmel kurz anrösten.
       3. Gewürfelte Tomaten, gehackte Dosentomaten, Wasser und Salz hinzugeben. 15 Minuten köcheln lassen.
@@ -2035,12 +2188,11 @@ rezepte:
 
   - titel: Kürbis-Feta Pasta
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Kürbisstücke, Hirtenkäse/Feta, Thymian und Tomaten in eine Auflaufform geben, mit Olivenöl beträufeln, würzen und bei 200 °C Umluft ca. 30 Min. backen.
       2. Fusilli kochen, dabei 150 ml Nudelwasser aufbewahren.
       3. Den Inhalt der Auflaufform zusammen mit dem Nudelwasser pürieren, bis eine cremige Soße entsteht. Mit den Nudeln vermengen.
@@ -2059,7 +2211,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Brokkoli in Röschen schneiden, Möhren stifteln/raspeln, Zwiebeln und Knoblauch fein hacken.
       2. Zwiebeln und Knoblauch in Butter andünsten, Mehl dazugeben und kurz anschwitzen.
       3. Mit Wasser und Milch ablöschen, Gewürze, Brokkoli und Möhren dazugeben und ca. 12 Minuten sanft köcheln lassen.
@@ -2085,7 +2237,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Halloumi würfeln und in einer Pfanne goldbraun anbraten, dann herausnehmen.
       2. Zwiebel und Paprika klein schneiden, in derselben Pfanne anbraten. Nach 2-3 Minuten Gnocchi dazugeben und ca. 5 Minuten mitrösten.
       3. Mit Sahne und passierten Tomaten ablöschen, würzen und einkochen lassen.
@@ -2108,7 +2260,7 @@ rezepte:
     kategorie: sonstiges
     ernaehrung: fleisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Zwiebel und Knoblauch fein hacken und in Öl anbraten.
       2. Hähnchenbrust in Streifen schneiden und ca. 6 Minuten mitanbraten.
       3. Erbsen, Wasser, Sahne, Röstzwiebeln, Tomatenmark, Senf, Kräuter und Gewürze hinzufügen und ca. 6 Minuten köcheln lassen.
@@ -2131,12 +2283,11 @@ rezepte:
 
   - titel: Ofengeröstete Paprikasauce mit Linguine
     saison: [jul, aug, sep, okt]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
     quelle: Instagram
-    notiz: |
+    zubereitung: |
       1. Ofen auf 220 °C Ober-/Unterhitze vorheizen.
       2. Paprika, Tomaten, Zwiebeln und Knoblauch grob schneiden und in eine Auflaufform geben. Tomatenmark, Wasser, Gewürze und Sahne dazugeben.
       3. Alles im Ofen ca. 45 Minuten schmoren lassen.
@@ -2164,7 +2315,6 @@ rezepte:
     bild: pumpkin
     tags: [schnell]
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     zutaten:
       - 1 Hokkaido-Kürbis
       - 4 EL Olivenöl
