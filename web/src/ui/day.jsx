@@ -1,56 +1,47 @@
 import { useState } from 'preact/hooks'
-import { DAYS, DAY_LETTERS, DAY_KEYS } from '../lib/week.js'
-import { scores } from '../lib/generator.js'
+import { DAYS, DAY_KEYS } from '../lib/week.js'
 import { formatAmount } from '../lib/ingredients.js'
 import { displayName } from '../lib/canonical.js'
-import { monthOfWeek, seasonalAlternatives } from '../lib/seasonal.js'
 import { setDayRecipe, setSeason, toggleLock, vote } from '../actions.js'
 import { MONTH_LETTERS, MONTH_NAMES } from '../lib/catalog.js'
 import { Banner, Chevron, FoodImage, Icon, Sheet, Svg, toast } from './common.jsx'
 
 const DAY_NAMES = { mo: 'Mo', di: 'Di', mi: 'Mi', do: 'Do', fr: 'Fr', sa: 'Sa', so: 'So' }
 
-export function VoteButtons({ app, recipe }) {
+/** Öfter / Seltener als zwei kleine Pfeile neben dem Titel */
+function VoteButtons({ app, recipe }) {
   const mine = app.votes.find((v) => v.id === `${app.week}:${recipe.id}`)?.value || 0
-  const total = scores(app.votes)[recipe.id] || 0
+  const cast = (value) => {
+    vote(recipe.id, value)
+    toast(mine === value ? 'Stimme zurückgenommen' : value > 0 ? 'Kommt jetzt öfter' : 'Kommt jetzt seltener')
+  }
   return (
-    <>
-      <div class="votes">
-        <button class={`btn vote-btn up ${mine === 1 ? 'on' : ''}`} aria-pressed={mine === 1} onClick={() => vote(recipe.id, 1)}>
-          <Svg name="more" /> Öfter
-        </button>
-        <button class={`btn vote-btn down ${mine === -1 ? 'on' : ''}`} aria-pressed={mine === -1} onClick={() => vote(recipe.id, -1)}>
-          <Svg name="less" /> Seltener
-        </button>
-      </div>
-      <p class="muted small" style={{ margin: '8px 0 0' }}>
-        Öfter oder seltener einplanen · bisher {total > 0 ? `+${total}` : total}
-      </p>
-    </>
+    <div class="votes">
+      <button class={`vote-btn up ${mine === 1 ? 'on' : ''}`} aria-label="Öfter einplanen" aria-pressed={mine === 1} onClick={() => cast(1)}>
+        <Svg name="more" />
+      </button>
+      <button class={`vote-btn down ${mine === -1 ? 'on' : ''}`} aria-label="Seltener einplanen" aria-pressed={mine === -1} onClick={() => cast(-1)}>
+        <Svg name="less" />
+      </button>
+    </div>
   )
 }
 
-/** Wo steht das Rezept? Link zum Original oder Hinweis wie "HelloFresh-Karte". */
-export function Source({ recipe }) {
-  if (!recipe.source && !recipe.link) return null
-  if (recipe.link) {
-    return (
-      <a class="source" href={recipe.link} target="_blank" rel="noopener">
-        <Icon name="book-black" class="icon-sm" />
-        <span>
-          Rezept bei <strong>{recipe.source || 'Originalseite'}</strong> öffnen
-        </span>
-        <Svg name="link" size={16} />
-      </a>
-    )
-  }
+/** Eine Zeile unter dem Titel: wo steht das Rezept, und an welchen Tagen geht es? */
+function Meta({ recipe }) {
+  const days = recipe.days.map((d) => DAY_NAMES[d] || d).join(', ')
+  if (!recipe.source && !recipe.link && !days) return null
   return (
-    <div class="source">
-      <Icon name="book-black" class="icon-sm" />
-      <span>
-        Quelle: <strong>{recipe.source}</strong>
-      </span>
-    </div>
+    <p class="detail-meta">
+      {recipe.link ? (
+        <a href={recipe.link} target="_blank" rel="noopener">
+          {recipe.source || 'Originalrezept'} <Svg name="external" size={15} />
+        </a>
+      ) : (
+        recipe.source && <span>{recipe.source}</span>
+      )}
+      {days && <span>nur {days}</span>}
+    </p>
   )
 }
 
@@ -72,7 +63,7 @@ export function SeasonPicker({ recipe }) {
   const nowLevel = levels[now - 1]
   return (
     <>
-      <div class="caption" style={{ marginTop: '22px', display: 'flex', justifyContent: 'space-between' }}>
+      <div class="caption" style={{ display: 'flex', justifyContent: 'space-between' }}>
         <span>Saison</span>
         <span>
           {all ? 'ganzjährig' : nowLevel === 2 ? 'gerade Saison' : nowLevel === 1 ? 'gerade seltener' : 'gerade nicht'}
@@ -90,9 +81,6 @@ export function SeasonPicker({ recipe }) {
           </button>
         ))}
       </div>
-      {recipe.seasonDerived && !recipe.seasonEdited && (
-        <p class="muted small" style={{ margin: '6px 0 0' }}>Aus den Zutaten abgeleitet – außerhalb der Saison kommt es seltener.</p>
-      )}
       <div class="season-legend muted small">
         <span><i class="dot season-2" /> Saison</span>
         <span><i class="dot season-1" /> seltener</span>
@@ -107,39 +95,44 @@ export function SeasonPicker({ recipe }) {
   )
 }
 
-export function RecipeDetail({ app, recipe, children, bannerLeft, bannerRight }) {
+/** Rezeptansicht: Titel, Quelle, Zutaten, Notiz. Die Saison steckt hinter "…" auf dem Bild. */
+export function RecipeDetail({ app, recipe, bannerLeft, bannerRight, footer }) {
+  const [more, setMore] = useState(false)
   const factor = app.settings.portions / recipe.portions
-  const month = monthOfWeek(app.week)
   return (
     <>
       <div class="banner-wrap">
         <Banner name={recipe.image} class="sheet-banner" />
         {bannerLeft && <div class="banner-btns left">{bannerLeft}</div>}
-        {bannerRight && <div class="banner-btns right">{bannerRight}</div>}
+        <div class="banner-btns right">
+          {bannerRight}
+          <button class={`banner-btn ${more ? 'on' : ''}`} aria-label="Saison einstellen" aria-expanded={more} onClick={() => setMore(!more)}>
+            <Svg name="dots" />
+          </button>
+        </div>
       </div>
       <div class="sheet-body">
-        <h3 class="detail-title">{recipe.title}</h3>
-        <Source recipe={recipe} />
-        {recipe.days.length > 0 && (
-          <p class="muted small" style={{ margin: '8px 0 0' }}>
-            Nur an: {recipe.days.map((d) => DAY_NAMES[d] || d).join(', ')}
-          </p>
+        <div class="detail-head">
+          <div>
+            <h3 class="detail-title">{recipe.title}</h3>
+            <Meta recipe={recipe} />
+          </div>
+          <VoteButtons app={app} recipe={recipe} />
+        </div>
+        {more && (
+          <div class="more-panel">
+            <SeasonPicker recipe={recipe} />
+          </div>
         )}
-        {children}
-        <SeasonPicker recipe={recipe} />
         <div class="caption" style={{ marginTop: '22px' }}>
           Zutaten für {app.settings.portions} Portionen
         </div>
         <ul class="ing-list">
           {recipe.ingredients.map((ing, i) => {
             const amount = ing.amount != null ? ing.amount * factor : null
-            const alts = seasonalAlternatives(ing.name, month)
             return (
-              <li key={i} class={alts.length ? 'off-season' : ''}>
-                <span>
-                  {displayName(ing.name, amount, ing.unit)}
-                  {alts.length > 0 && <span class="season-tip">keine Saison – stattdessen z. B. {alts.slice(0, 3).join(', ')}</span>}
-                </span>
+              <li key={i}>
+                <span>{displayName(ing.name, amount, ing.unit)}</span>
                 <span class="ing-amount">{formatAmount(amount, ing.unit)}</span>
               </li>
             )
@@ -154,6 +147,7 @@ export function RecipeDetail({ app, recipe, children, bannerLeft, bannerRight })
           </>
         )}
       </div>
+      {footer}
     </>
   )
 }
@@ -237,42 +231,51 @@ export function DaySheet({ app, day, onClose, startPicking = false }) {
             <Svg name="pencil" />
           </button>
         }
-      >
-        <VoteButtons app={app} recipe={recipe} />
-      </RecipeDetail>
+      />
     </Sheet>
   )
 }
 
-/** Tag-Auswahl, um ein Rezept aus dem Katalog fest einzuplanen */
-export function PlanOnDay({ app, recipe, onDone }) {
-  return (
-    <>
-      <div class="caption" style={{ marginTop: '18px' }}>
-        Fest einplanen am
+/** Knopf unten in der Rezeptsammlung; erst beim Antippen erscheinen die Wochentage */
+export function PlanBar({ app, recipe }) {
+  const [open, setOpen] = useState(false)
+  const planned = DAYS.map((_, i) => i).filter(
+    (i) => app.plan[i].recipeId === recipe.id && (app.settings.days[i] || app.plan[i].locked),
+  )
+  const short = (i) => DAY_NAMES[DAY_KEYS[i]]
+  if (!open) {
+    return (
+      <div class="plan-bar">
+        <button class="btn primary block" onClick={() => setOpen(true)}>
+          {planned.length ? `Eingeplant: ${planned.map(short).join(', ')}` : 'Einplanen'}
+        </button>
       </div>
-      <div class="day-pick">
-        {DAY_LETTERS.map((l, i) => {
+    )
+  }
+  return (
+    <div class="plan-bar">
+      <div class="day-pick" role="group" aria-label="Fest einplanen am">
+        {DAYS.map((name, i) => {
           const here = app.plan[i].recipeId === recipe.id
           const pinned = app.plan[i].locked
           return (
             <button
               key={i}
               class={`btn ${here ? 'on' : ''} ${pinned ? 'pinned' : ''}`}
-              aria-label={pinned ? `${DAYS[i]} (gepinnt)` : DAYS[i]}
+              aria-label={pinned ? `${name} (gepinnt)` : name}
               aria-disabled={pinned}
               onClick={() => {
-                if (pinned) return toast(`${DAYS[i]} ist gepinnt – erst den Pin lösen`)
+                if (pinned) return toast(`${name} ist gepinnt – erst den Pin lösen`)
                 setDayRecipe(i, here ? null : recipe.id)
-                toast(here ? `${DAYS[i]} wieder frei` : `${recipe.title} am ${DAYS[i]} eingeplant`)
-                onDone?.()
+                toast(here ? `${name} wieder frei` : `${recipe.title} am ${name} eingeplant`)
+                setOpen(false)
               }}
             >
-              {DAY_KEYS[i].replace(/^./, (c) => c.toUpperCase())}
+              {short(i)}
             </button>
           )
         })}
       </div>
-    </>
+    </div>
   )
 }

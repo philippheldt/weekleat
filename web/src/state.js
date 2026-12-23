@@ -55,7 +55,7 @@ export function snapshot() {
   const seasons = store.all('season')
   const seasonById = new Map(seasons.filter((x) => 'levels' in x).map((x) => [x.id, x.levels]))
   const recipes = seasonById.size
-    ? catalog.recipes.map((r) => (seasonById.has(r.id) ? { ...r, season: seasonById.get(r.id), seasonEdited: true } : r))
+    ? catalog.recipes.map((r) => (seasonById.has(r.id) ? { ...r, season: seasonById.get(r.id) } : r))
     : catalog.recipes
   return {
     settings,

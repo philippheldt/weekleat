@@ -183,9 +183,6 @@ function DayCard({ app, day, large, onOpen, onEdit, drag }) {
   const entry = app.plan[day]
   const recipe = app.byId.get(entry.recipeId)
 
-  if (!app.settings.days[day] && !entry.locked) {
-    return <div class="card empty">Heute wird nicht gekocht</div>
-  }
   if (!entry.recipeId) {
     return (
       <button class="card empty" onClick={onOpen}>
@@ -378,6 +375,8 @@ export function WeekView({ app }) {
         order.map((day) => {
           const date = dateOfDay(app.week, day)
           const isToday = day === todayIdx
+          // Tage ohne Kochen weglassen – die Leiste oben zeigt sie schon
+          if (!app.settings.days[day] && !app.plan[day].locked) return null
           return (
             <section
               key={day}

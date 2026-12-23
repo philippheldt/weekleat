@@ -196,7 +196,6 @@ export function parseCatalog(text) {
       days: toList(raw.nur_an ?? raw.tage).map((d) => d.toLowerCase().slice(0, 2)),
       // Saison aus der Datei; sonst aus saisonalen Zutaten abgeleitet (außerhalb nur seltener)
       season: parseSeason(raw) ?? seasonFromIngredients(ingredients),
-      seasonDerived: !parseSeason(raw) && !!seasonFromIngredients(ingredients),
       plannable: !['nein', 'no', 'false', '0'].includes(String(raw.planen ?? '').toLowerCase().trim()) && raw.planen !== false,
     })
   })

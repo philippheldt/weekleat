@@ -282,7 +282,7 @@ describe('Vorrat', () => {
   })
 })
 
-import { seasonFromIngredients, seasonalAlternatives, inSeason } from '../src/lib/seasonal.js'
+import { seasonFromIngredients } from '../src/lib/seasonal.js'
 
 describe('Saison aus Zutaten', () => {
   it('Nebenzutat außerhalb der Saison → seltener, Datei-Saison hat Vorrang', () => {
@@ -292,17 +292,8 @@ describe('Saison aus Zutaten', () => {
         '  - titel: Nudeln\n    zutaten: [500 g Penne]\n',
     )
     expect(recipes[0].season).toEqual([1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1])
-    expect(recipes[0].seasonDerived).toBe(true)
     expect(recipes[1].season[0]).toBe(0)
     expect(recipes[2].season).toBeNull()
-  })
-  it('schlägt Alternativen mit Saison vor', () => {
-    expect(inSeason('Paprika, rot', 1)).toBe(false)
-    expect(inSeason('Paprika, rot', 8)).toBe(true)
-    expect(inSeason('Zwiebeln', 1)).toBeNull()
-    expect(seasonalAlternatives('rote Paprika', 1)).toEqual(['Karotten', 'Kürbis', 'Süßkartoffeln', 'Rote Bete'])
-    expect(seasonalAlternatives('rote Paprika', 3)).toEqual(['Karotten', 'Süßkartoffeln', 'Rote Bete']) // Kürbis im März nicht
-    expect(seasonalAlternatives('Zucchini', 7)).toEqual([])
   })
 })
 

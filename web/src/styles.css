@@ -214,9 +214,18 @@ img {
 /* ---- Tage-Auswahl (40x40 wie im Original) ---- */
 .days {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   gap: 6px;
   padding: 16px 16px 4px;
+}
+/* quadratisch, außen bündig mit den Karten darunter */
+.days .day-toggle {
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
 }
 .day-toggle {
   width: 40px;
@@ -664,14 +673,45 @@ textarea.input {
   gap: 8px;
   margin: 16px 0 4px;
 }
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.detail-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: inherit;
+  text-decoration: none;
+  /* größere Tippfläche, ohne Platz zu brauchen */
+  padding: 10px 12px 10px 0;
+  margin: -10px -12px -10px 0;
+}
+.more-panel {
+  margin-top: 22px;
+}
 .votes {
   display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-top: 14px;
+  flex: none;
+  gap: 6px;
 }
 .vote-btn {
-  flex: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: var(--hair) solid var(--line);
+  border-radius: var(--radius);
 }
 .vote-btn.on.up {
   background: var(--vote-up);
@@ -685,19 +725,17 @@ textarea.input {
 }
 .ing-list {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 0;
   padding: 0;
-  border: var(--hair) solid var(--line);
-  border-radius: var(--radius);
 }
 .ing-list li {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 10px 0;
 }
 .ing-list li + li {
-  border-top: var(--hair) solid var(--line);
+  border-top: var(--hair) solid color-mix(in srgb, var(--line) 45%, transparent);
 }
 .ing-amount {
   color: var(--muted);
@@ -709,14 +747,27 @@ textarea.input {
   line-height: 1.45;
   margin: 8px 0 0;
 }
+/* Einplanen: bleibt am unteren Rand der Rezeptansicht stehen */
+.sheet:has(.plan-bar) {
+  padding-bottom: 0;
+}
+.plan-bar {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--sheet) 80%, transparent);
+}
 .day-pick {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  display: flex;
+  justify-content: space-between;
   gap: 6px;
-  margin-top: 8px;
 }
 .day-pick .btn {
-  height: 40px;
+  flex: 1;
+  min-width: 0;
+  max-width: 48px;
+  height: auto;
+  aspect-ratio: 1;
   padding: 0;
   font-size: 13px;
 }
@@ -892,25 +943,6 @@ textarea.input {
   }
 }
 
-.source {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 12px 14px;
-  border: var(--hair) solid var(--line);
-  border-radius: var(--radius);
-  background: var(--chip);
-  font-size: 15px;
-  text-decoration: none;
-}
-.source span {
-  flex: 1;
-}
-a.source:active {
-  opacity: 0.7;
-}
-
 /* Platzhalter, solange Daten laden */
 .skeleton .card-img,
 .sk-line {
@@ -972,6 +1004,8 @@ a.source:active {
   left: 12px;
 }
 .banner-btns.right {
+  display: flex;
+  gap: 8px;
   right: 12px;
 }
 .banner-btn {
@@ -1075,15 +1109,6 @@ a.source:active {
 }
 .season-legend .link-inline {
   margin-left: auto;
-}
-
-/* Zutat außerhalb der Saison */
-.season-tip {
-  display: block;
-  font-size: 12px;
-  color: var(--vote-down);
-  margin-top: 2px;
-  font-weight: 400;
 }
 
 /* Gepinnt: Ersetzen nicht möglich */
