@@ -365,6 +365,13 @@ img {
 .past .card {
   opacity: 0.55;
 }
+/* Tag ohne Kochen: nur die Datumszeile */
+.day-off .section-head {
+  padding-bottom: 0;
+}
+.day-off.drop-blocked .caption {
+  opacity: 0.4;
+}
 
 /* ---- Tags (TagView) ---- */
 .tags {
