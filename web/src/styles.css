@@ -1081,15 +1081,6 @@ a.source:active {
   margin-left: auto;
 }
 
-/* Zutat außerhalb der Saison */
-.season-tip {
-  display: block;
-  font-size: 12px;
-  color: var(--vote-down);
-  margin-top: 2px;
-  font-weight: 400;
-}
-
 /* Gepinnt: Ersetzen nicht möglich */
 .banner-btn.disabled {
   opacity: 0.45;
