@@ -12,7 +12,7 @@ Wochenplaner für iOS **und** Android: Aus euren Lieblingsrezepten (`public/reze
   - **Abwechslung**: Rezepte der letzten N Wochen werden übersprungen
   - gleiche Kategorien an aufeinanderfolgenden Tagen werden vermieden
   - `nur_an: [fr, sa, so]` im Rezept beschränkt es auf bestimmte Tage
-  - **Saison** in drei Stufen: `saison: [sep, okt, nov]` = volle Saison, übrige Monate nur etwa ¼ so oft (von weiter weg); mit `ausserhalb: nie` gar nicht (z. B. Spargel), mit `selten: [aug]` einzelne Monate dazwischen. In der Rezeptansicht über „…“ per Monat umschaltbar (gilt für beide Handys). Ohne `saison` wird sie aus saisonalen Zutaten abgeleitet (Paprika, Zucchini, Gurke, grüne Bohnen, Blumenkohl, Kürbis, Spargel, Pfifferlinge, Pfirsiche): außerhalb nur seltener (Kalender in `web/src/lib/seasonal.js`)
+  - **Saison**: `saison: [sep, okt, nov]` plant ein Rezept nur in diesen Monaten ein (z. B. kein Kürbis im Hochsommer, kein Spargel im Winter). In der Rezeptansicht über „…“ per Monat an- und ausschaltbar (gilt für beide Handys). Ohne `saison` kommt es ganzjährig.
   - `planen: nein` plant ein Rezept nie automatisch ein (z. B. Beilagen, Soßen) – von Hand wählbar bleibt es
 - **Gepinnte Tage** sind gesperrt: kein Neu-Würfeln, kein anderes Rezept, kein Tauschen oder Verschieben (weder von noch auf den Tag) – erst den Pin lösen.
 - **Tage tauschen**: Karte lange drücken, bis sie sich anhebt, auf einen anderen Tag ziehen und loslassen – die Rezepte tauschen die Tage (Festhalten wandert mit).

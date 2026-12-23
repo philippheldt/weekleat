@@ -13,12 +13,9 @@
 #                 (optional – wird sonst aus den Zutaten erraten)
 #    tags:        [schnell, ...]       (optional, nur zur Anzeige)
 #    nur_an:      [fr, sa, so]         (optional – nur an diesen Tagen einplanen)
-#    saison:      [sep, okt, nov]      (optional – Monate mit voller Saison; in den
-#                                       übrigen Monaten wird es seltener eingeplant)
-#    selten:      [aug, dez]           (optional – Monate, in denen es seltener kommt)
-#    ausserhalb:  nie                  (optional – übrige Monate gar nicht einplanen,
-#                                       für Zutaten, die es dann nicht gibt)
-#                                       In der App per Monat änderbar (3 Stufen).
+#    saison:      [sep, okt, nov]      (optional – nur in diesen Monaten einplanen, für
+#                                       Sachen, die es sonst nicht gibt: Kürbis, Spargel …
+#                                       In der App über "…" im Rezept änderbar.)
 #    planen:      nein                 (optional – nie automatisch einplanen, z. B.
 #                                       Beilagen und Soßen; von Hand wählbar)
 #    quelle:      HelloFresh           (optional – wo das Rezept steht, z. B.
@@ -44,7 +41,6 @@
 rezepte:
   - titel: Gnocchi mit Ofenkürbis und Kräuter-Frischecreme
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: nudeln
     ernaehrung: vegetarisch
@@ -295,7 +291,6 @@ rezepte:
 
   - titel: Cheesy Smashed Potatoes mit steirischem Salat und Kräuterschmand
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: kartoffeln
     ernaehrung: vegetarisch
@@ -397,7 +392,6 @@ rezepte:
 
   - titel: Vegetarisches Kürbisgulasch mit Pastinakenpüree
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: kartoffeln
     ernaehrung: vegetarisch
@@ -458,7 +452,6 @@ rezepte:
 
   - titel: Alpine Käsespätzlepfanne mit Birne und Bacon
     saison: [sep, okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: HelloFresh
     kategorie: nudeln
     ernaehrung: fleisch
@@ -727,7 +720,6 @@ rezepte:
 
   - titel: Gefüllte Paprika mit Djuvec-Reis
     saison: [jul, aug, sep, okt]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/paprika-mit-djuvec-reis-gefullte-3
     portionen: 4
@@ -910,7 +902,6 @@ rezepte:
 
   - titel: Wikinger-Auflauf
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/wikinger-auflauf-2
     portionen: 6
@@ -962,7 +953,6 @@ rezepte:
 
   - titel: Blumenkohlsteaks mit Asia-Marinade
     saison: [jun, jul, aug, sep, okt, nov]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/blumenkohl-steaks-mit-asia-marinade
     portionen: 4
@@ -998,7 +988,6 @@ rezepte:
 
   - titel: Blumenkohlgratin
     saison: [jun, jul, aug, sep, okt, nov]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/blumenkohlgratin
     portionen: 4
@@ -1121,7 +1110,6 @@ rezepte:
 
   - titel: Möhren untereinander
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/mohren-untereinander
     portionen: 4
@@ -1398,7 +1386,6 @@ rezepte:
 
   - titel: Kürbislasagne
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/kurbislasagne-1
     portionen: 4
@@ -1451,7 +1438,6 @@ rezepte:
 
   - titel: Rindergulasch klassisch
     saison: [okt, nov, dez, jan, feb, mär, apr]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/rindergulasch-klassisch
     portionen: 4
@@ -1482,7 +1468,6 @@ rezepte:
 
   - titel: Fruchtiges Puten-Curry
     saison: [jun, jul, aug, sep]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/fruchtiges-puten-curry
     portionen: 6
@@ -1543,7 +1528,6 @@ rezepte:
 
   - titel: Marinierter Schafskäse mit Gemüse
     saison: [jun, jul, aug, sep, okt]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/marinierter-schafskaese-mit-gemuese
     portionen: 4
@@ -1634,7 +1618,6 @@ rezepte:
 
   - titel: Rahm-Kalbsrouladen mit Rösti
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/rahm-kalbsrouladen-mit-roesti
     portionen: 4
@@ -1683,7 +1666,6 @@ rezepte:
 
   - titel: Gedämpfter Spargel mit Sauce Hollandaise
     saison: [apr, mai, jun]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/spargel-gedaempfter
     portionen: 4
@@ -1704,7 +1686,6 @@ rezepte:
 
   - titel: Semmelknödel mit Pfifferling-Rahm-Sauce
     saison: [jul, aug, sep, okt]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/semmelknoedel-mit-pfifferling-rahm-sauce
     portionen: 4
@@ -1751,7 +1732,6 @@ rezepte:
 
   - titel: Ofen-Medaillons mit Speck in Winterrahm
     saison: [okt, nov, dez, jan, feb, mär]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/ofen-medaillons-mit-speck-in-winterrahm
     portionen: 4
@@ -1781,7 +1761,6 @@ rezepte:
 
   - titel: Frühlingsauflauf mit Bacon-Hähnchen und Honig-Senf-Soße
     saison: [mär, apr, mai, jun]
-    ausserhalb: nie
     quelle: Monsieur Cuisine
     link: https://www.monsieur-cuisine.com/de/recipe/fruhlingsauflauf-mit-bacon-hahnchen-und-honig-senf-sosse
     portionen: 4
@@ -1938,7 +1917,6 @@ rezepte:
 
   - titel: Zucchini & Frischkäse Pasta
     saison: [jun, jul, aug, sep]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
@@ -2051,7 +2029,6 @@ rezepte:
 
   - titel: Kürbis Pasta
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
@@ -2108,7 +2085,6 @@ rezepte:
 
   - titel: Kürbis Mac n Cheese
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     portionen: 3
     kategorie: nudeln
     ernaehrung: fleisch
@@ -2183,7 +2159,6 @@ rezepte:
 
   - titel: Kartoffel-Blumenkohl-Onepot
     saison: [jun, jul, aug, sep, okt, nov]
-    ausserhalb: nie
     portionen: 4
     kategorie: kartoffeln
     ernaehrung: vegetarisch
@@ -2213,7 +2188,6 @@ rezepte:
 
   - titel: Kürbis-Feta Pasta
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
@@ -2309,7 +2283,6 @@ rezepte:
 
   - titel: Ofengeröstete Paprikasauce mit Linguine
     saison: [jul, aug, sep, okt]
-    ausserhalb: nie
     portionen: 4
     kategorie: nudeln
     ernaehrung: vegetarisch
@@ -2342,7 +2315,6 @@ rezepte:
     bild: pumpkin
     tags: [schnell]
     saison: [sep, okt, nov, dez, jan]
-    ausserhalb: nie
     zutaten:
       - 1 Hokkaido-Kürbis
       - 4 EL Olivenöl

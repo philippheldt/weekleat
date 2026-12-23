@@ -102,10 +102,12 @@ export function setDayRecipe(day, recipeId) {
   return true
 }
 
-/** Saison eines Rezepts setzen: 12 Stufen (2 Saison, 1 seltener, 0 nie) oder null = ganzjährig. */
-export function setSeason(recipeId, levels) {
-  const l = levels && levels.some((x) => x !== 2) ? levels.map((x) => (x === 0 || x === 1 ? x : 2)) : null
-  store.put('season', { id: recipeId, levels: l })
+/**
+ * Saison eines Rezepts setzen: 12 × true/false oder null = ganzjährig.
+ * Gespeichert als 2/0, damit ältere App-Versionen auf dem anderen Handy es weiter verstehen.
+ */
+export function setSeason(recipeId, months) {
+  store.put('season', { id: recipeId, levels: months && !months.every(Boolean) ? months.map((on) => (on ? 2 : 0)) : null })
 }
 
 /** Rezepte zweier Tage tauschen (Drag & Drop). Festhalten wandert mit dem Rezept mit. */

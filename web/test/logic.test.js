@@ -79,30 +79,26 @@ describe('Katalog', () => {
     expect(recipes[2].steps).toEqual([])
   })
 
-  it('Saison: drei Stufen werden gelesen', () => {
+  it('Saison: nur die genannten Monate, sonst ganzjährig', () => {
     const { recipes } = parseCatalog(
-      'rezepte:\n  - titel: A\n    saison: [sep, okt]\n    zutaten: [1 Ei]\n' +
-        '  - titel: B\n    saison: [apr, mai]\n    selten: [jun]\n    ausserhalb: nie\n    zutaten: [1 Ei]\n' +
-        '  - titel: C\n    zutaten: [1 Ei]\n',
+      'rezepte:\n  - titel: A\n    saison: [sep, okt]\n    zutaten: [1 Ei]\n  - titel: B\n    zutaten: [1 rote Paprika]\n',
     )
-    expect(recipes[0].season).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1])
-    expect(recipes[1].season).toEqual([0, 0, 0, 2, 2, 1, 0, 0, 0, 0, 0, 0])
-    expect(recipes[2].season).toBeNull()
+    expect(recipes[0].season.flatMap((on, i) => (on ? [i + 1] : []))).toEqual([9, 10])
+    expect(recipes[1].season).toBeNull()
   })
 
-  it('Saison: "nicht" wird nie, "seltener" seltener eingeplant', () => {
+  it('Saison: außerhalb wird nie eingeplant, innerhalb ganz normal', () => {
     const mk = (id, season) => ({ id, title: id, portions: 4, category: 'sonstiges', diet: 'vegan', tags: [], ingredients: [], days: [], season })
-    const none = Array(12).fill(0), rare = Array(12).fill(1)
-    const recipes = [mk('immer', null), mk('selten', rare), mk('nie', none), ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((x) => mk(x, null))]
-    let selten = 0, nie = 0
+    const only = (m) => Array.from({ length: 12 }, (_, i) => i + 1 === m)
+    const recipes = [mk('nov', only(11)), mk('mai', only(5)), ...['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((x) => mk(x, null))]
+    let nov = 0, mai = 0
     for (let s = 1; s < 200; s++) {
       const ids = generatePlan({ recipes, settings: DEFAULT_SETTINGS, plan: Array.from({ length: 7 }, () => ({ recipeId: null })), week: '2026-11-16', random: seeded(s) }).plan.map((d) => d.recipeId)
-      if (ids.includes('selten')) selten++
-      if (ids.includes('nie')) nie++
+      if (ids.includes('nov')) nov++
+      if (ids.includes('mai')) mai++
     }
-    expect(nie).toBe(0)
-    expect(selten).toBeGreaterThan(0)
-    expect(selten).toBeLessThan(120) // ohne Abwertung wäre es in ~7/10 der Wochen dabei
+    expect(mai).toBe(0)
+    expect(nov).toBeGreaterThan(120)
   })
 
   it('Quelle: Text, sonst Domain des Links', () => {
@@ -291,21 +287,6 @@ describe('Vorrat', () => {
     expect(has('Paprikapulver, edelsüß')).toBe(true)
     expect(has('Paprikapulver (edelsüß)')).toBe(true)
     expect(has('Paprikapulver, rosenscharf')).toBe(false)
-  })
-})
-
-import { seasonFromIngredients } from '../src/lib/seasonal.js'
-
-describe('Saison aus Zutaten', () => {
-  it('Nebenzutat außerhalb der Saison → seltener, Datei-Saison hat Vorrang', () => {
-    const { recipes } = parseCatalog(
-      'rezepte:\n  - titel: Chili\n    zutaten: [1 rote Paprika, 1 Zwiebel]\n' +
-        '  - titel: Gefüllt\n    saison: [jul, aug]\n    ausserhalb: nie\n    zutaten: [4 rote Paprika]\n' +
-        '  - titel: Nudeln\n    zutaten: [500 g Penne]\n',
-    )
-    expect(recipes[0].season).toEqual([1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 1, 1])
-    expect(recipes[1].season[0]).toBe(0)
-    expect(recipes[2].season).toBeNull()
   })
 })
 

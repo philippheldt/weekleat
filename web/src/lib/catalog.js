@@ -2,7 +2,6 @@
 import { load as loadYaml } from 'js-yaml'
 import { parseIngredient } from './ingredients.js'
 import { chooseImage } from './images.js'
-import { seasonFromIngredients } from './seasonal.js'
 
 export const CATEGORIES = ['nudeln', 'reis', 'kartoffeln', 'gebackenes', 'sonstiges']
 export const CATEGORY_LABELS = {
@@ -58,25 +57,13 @@ function parseSteps(raw) {
   return steps
 }
 
-/** Saison-Stufen je Monat: 2 = Saison, 1 = seltener (von weiter weg), 0 = gibt es nicht */
-export const SEASON_FULL = 2
-export const SEASON_RARE = 1
-export const SEASON_NONE = 0
-
 /**
- * saison: Monate mit voller Saison
- * selten: Monate, in denen es das Rezept nur seltener gibt (optional)
- * ausserhalb: was für die übrigen Monate gilt – "selten" (Standard) oder "nie"
+ * saison: nur in diesen Monaten einplanen → 12 × true/false (Januar zuerst).
  * Ohne "saison" ist das Rezept ganzjährig (null).
  */
 function parseSeason(raw) {
-  const full = parseMonths(raw.saison)
-  if (!full.length) return null
-  const rare = parseMonths(raw.selten)
-  const rest = String(raw.ausserhalb ?? raw['außerhalb'] ?? 'selten').toLowerCase().trim() === 'nie' ? SEASON_NONE : SEASON_RARE
-  return Array.from({ length: 12 }, (_, i) =>
-    full.includes(i + 1) ? SEASON_FULL : rare.includes(i + 1) ? SEASON_RARE : rest,
-  )
+  const months = parseMonths(raw.saison)
+  return months.length ? Array.from({ length: 12 }, (_, i) => months.includes(i + 1)) : null
 }
 
 /** "saison: [okt, nov]" oder "[10, 11]" → [10, 11]; leer = ganzjährig */
@@ -212,8 +199,7 @@ export function parseCatalog(text) {
       steps: parseSteps(raw.zubereitung),
       image: chooseImage(title, raw.bild),
       days: toList(raw.nur_an ?? raw.tage).map((d) => d.toLowerCase().slice(0, 2)),
-      // Saison aus der Datei; sonst aus saisonalen Zutaten abgeleitet (außerhalb nur seltener)
-      season: parseSeason(raw) ?? seasonFromIngredients(ingredients),
+      season: parseSeason(raw),
       plannable: !['nein', 'no', 'false', '0'].includes(String(raw.planen ?? '').toLowerCase().trim()) && raw.planen !== false,
     })
   })
