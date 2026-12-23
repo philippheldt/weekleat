@@ -89,6 +89,7 @@ const TABLE = [
   ['Sesamöl', 'ml', { ml: 1, g: 1, EL: 10, TL: 5 }, ['sesamöl']],
   ['Sojasoße', 'ml', { ml: 1, g: 1, EL: 15, TL: 5 }, ['sojasoße', 'sojasauce', 'sojasauce, dunkel']],
   ['Senf, mittelscharf', 'g', { g: 1, ml: 1, TL: 5, EL: 15 }, ['senf', 'senf, mittelscharf', 'mittelscharfer senf']],
+  ['Weißweinessig', 'ml', { ml: 1, g: 1, EL: 15, TL: 5 }, ['weißweinessig']],
   ['Zitronensaft', 'ml', { ml: 1, EL: 15, TL: 5, '': 30 }, ['zitronensaft']],
   ['Tom-Ka-Paste', 'g', { g: 1, EL: 15 }, ['tom-ka-paste', 'tom ka paste']],
   ['Rote Currypaste', 'g', { g: 1, TL: 5, EL: 15 }, ['rote currypaste']],
